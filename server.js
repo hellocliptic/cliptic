@@ -22,7 +22,8 @@ const store = SB ? {
   async list() { return (await idxLoad()).slice().sort((a, b) => b.ts - a.ts); },
   async setMeta(meta) { await idxEdit(a => a.map(x => x.id === meta.id ? meta : x)); },
   async blob(id) { return gh('GET', 'blob/' + id + '.json?ref=' + GHB, null, true); },
-  async del(id) { await idxEdit(a => a.filter(x => x.id !== id)); { const c = await ghRef('blob/' + id + '.json'); if (c) await gh('DELETE', 'blob/' + id + '.json', { message: 'delete', sha: c.sha }); } },
+  async legacy(id) { const j = await gh('GET', 'blob/' + id + '.jpg?ref=' + GHB, null, true), d = await gh('GET', 'blob/' + id + '.d?ref=' + GHB, null, true); return j ? { jpeg: j, d } : null; },
+  async del(id) { await idxEdit(a => a.filter(x => x.id !== id)); for (const e of ['.json', '.jpg', '.d']) { const c = await ghRef('blob/' + id + e); if (c) await gh('DELETE', 'blob/' + id + e, { message: 'delete', sha: c.sha }); } },
   async getModel(t) { const r = await gh('GET', 'model-' + t + '.json?ref=' + GHB, null, true); return r ? JSON.parse(r.toString()) : {}; },
   async setModel(t, v) { await ghPut('model-' + t + '.json', Buffer.from(JSON.stringify(v))); },
 } : {
@@ -31,14 +32,16 @@ const store = SB ? {
   async list() { return fs.readdirSync(path.join(DATA, 'items')).filter(f => f.endsWith('.json')).map(f => fsItem(f.slice(0, -5))).filter(Boolean).sort((a, b) => b.ts - a.ts); },
   async setMeta(meta) { fs.writeFileSync(path.join(DATA, 'items', meta.id + '.json'), JSON.stringify(meta)); },
   async blob(id) { try { return fs.readFileSync(path.join(DATA, 'items', id + '.pack')); } catch { return null; } },
-  async del(id) { for (const e of ['.json', '.pack']) try { fs.unlinkSync(path.join(DATA, 'items', id + e)); } catch {} },
+  async legacy(id) { try { return { jpeg: fs.readFileSync(path.join(DATA, 'items', id + '.jpg')), d: fs.readFileSync(path.join(DATA, 'items', id + '.d')) }; } catch { return null; } },
+  async del(id) { for (const e of ['.json', '.pack', '.jpg', '.d']) try { fs.unlinkSync(path.join(DATA, 'items', id + e)); } catch {} },
   async getModel(t) { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'model-' + t + '.json'), 'utf8')); } catch { return {}; } },
   async setModel(t, v) { fs.writeFileSync(path.join(DATA, 'model-' + t + '.json'), JSON.stringify(v)); },
 };
 const TASKS = { cam: m => Array.isArray(m.w) && m.w.length === 21 && m.w.every(Number.isFinite), face: m => Array.isArray(m.w) && m.w.length === 12 && m.w.every(Number.isFinite), clip: m => ['wo', 'we'].every(k => Array.isArray(m[k]) && m[k].length === 16 && m[k].every(Number.isFinite)) };
 const curModel = async t => { const d = await store.getModel(t); return d && d.cur ? d.cur : {}; };
+const norm = m => { if (!m) return m; if (m.label && !m.lab) m.lab = { cam: m.label.cam || null, ts: m.label.ts }; if (!m.kind) m.kind = 'v'; if (m.kind === 'v') { if (!m.nf) m.nf = 1; if (!m.nd) m.nd = 1; } return m; };
 const PK = new Map();
-async function pack(id) { if (PK.has(id)) { const v = PK.get(id); PK.delete(id); PK.set(id, v); return v; } const b = await store.blob(id); if (!b) return null; const j = JSON.parse(b.toString()), v = { jpegs: j.jpegs.map(x => Buffer.from(x, 'base64')), ds: j.ds.map(x => Buffer.from(x, 'base64')) }; PK.set(id, v); if (PK.size > 24) PK.delete(PK.keys().next().value); return v; }
+async function pack(id) { if (PK.has(id)) { const v = PK.get(id); PK.delete(id); PK.set(id, v); return v; } const b = await store.blob(id); if (!b) { const lg = await store.legacy(id); if (!lg) return null; const v0 = { jpegs: [lg.jpeg], ds: lg.d ? [lg.d] : [] }; PK.set(id, v0); return v0; } const j = JSON.parse(b.toString()), v = { jpegs: j.jpegs.map(x => Buffer.from(x, 'base64')), ds: j.ds.map(x => Buffer.from(x, 'base64')) }; PK.set(id, v); if (PK.size > 24) PK.delete(PK.keys().next().value); return v; }
 const PUB = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public') : __dirname, PRIV = /(^|[\\/])(server\.js|package(-lock)?\.json|README\.md|render\.yaml|\.[^\\/]*|node_modules|data)([\\/]|$)/i, MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css', '.jpg': 'image/jpeg' };
 function serveStatic(req, res, p) { let f = path.normalize(path.join(PUB, p === '/' ? 'index.html' : decodeURIComponent(p))); if (!f.startsWith(PUB + path.sep) || PRIV.test(path.relative(PUB, f))) return false; try { const b = fs.readFileSync(f); res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': /sw\.js$|\.html$/.test(f) ? 'no-cache' : 'public, max-age=3600' }); res.end(b); return true; } catch { return false; } }
 const sha = s => crypto.createHash('sha256').update(s).digest();
@@ -69,13 +72,13 @@ http.createServer(async (req, res) => {
       const b = JSON.parse((await readBody(req, 1.2e6)).toString());
       if (b.tos !== '1') return send(res, 400, { error: 'terms not accepted' });
       if (b.kind === 'clip') {
-        const jb = (Array.isArray(b.jpegs) ? b.jpegs.slice(0, 3) : []).map(x => Buffer.from(String(x), 'base64')), vec = Array.isArray(b.vec) ? b.vec.map(Number) : [];
+        const jb = (Array.isArray(b.jpegs) ? b.jpegs.slice(0, 10) : []).map(x => Buffer.from(String(x), 'base64')), vec = Array.isArray(b.vec) ? b.vec.map(Number) : [];
         if (!jb.length || jb.some(x => x.length < 500 || x.length > 120e3 || x[0] !== 0xFF || x[1] !== 0xD8) || vec.length !== 15 || vec.some(x => !Number.isFinite(x))) return send(res, 400, { error: 'bad data' });
         const id = crypto.randomBytes(8).toString('hex'), t = x => String(x || '').slice(0, 160);
         const meta = { id, kind: 'c', ts: Date.now(), vw: num(b.vw, 1, 20000), vh: num(b.vh, 1, 20000), dur: num(b.dur, 0, 1e6), nf: jb.length, nd: 0, vec, ft: t(b.ft), lt: t(b.lt), endKind: ['sentence', 'pause', 'open'].includes(b.endKind) ? b.endKind : 'open', score: num(b.score, 0, 100), picked: !!b.picked, lab: null };
         await store.put(meta, Buffer.from(JSON.stringify({ jpegs: jb.map(x => x.toString('base64')), ds: [] }))); return send(res, 200, { ok: true });
       }
-      const dw = num(b.dw, 64, 1000), dh = num(b.dh, 64, 1000), js = Array.isArray(b.jpegs) ? b.jpegs.slice(0, 6) : [], dsx = Array.isArray(b.ds) ? b.ds.slice(0, 5) : [];
+      const dw = num(b.dw, 64, 1000), dh = num(b.dh, 64, 1000), js = Array.isArray(b.jpegs) ? b.jpegs.slice(0, 10) : [], dsx = Array.isArray(b.ds) ? b.ds.slice(0, 5) : [];
       const jb = js.map(x => Buffer.from(String(x), 'base64')), db = dsx.map(x => Buffer.from(String(x), 'base64'));
       if (!dw || !dh || !jb.length || !db.length || jb.some(x => x.length < 500 || x.length > 200e3 || x[0] !== 0xFF || x[1] !== 0xD8) || db.some(x => x.length !== Math.ceil(dw * dh / 8))) return send(res, 400, { error: 'bad data' });
       const id = crypto.randomBytes(8).toString('hex');
@@ -92,13 +95,13 @@ http.createServer(async (req, res) => {
     }
     if (p.startsWith('/api/admin/')) {
       if (!admin(req)) return send(res, 401, { error: 'unauthorized' });
-      if (p === '/api/admin/list') { const all = await store.list(); return send(res, 200, { items: all.slice(0, 1500), total: all.length }); }
+      if (p === '/api/admin/list') { const all = await store.list(); return send(res, 200, { items: all.slice(0, 1500).map(norm), total: all.length }); }
       let m;
       if ((m = p.match(/^\/api\/admin\/(img|d)\/([a-z0-9]+)$/)) && idOk(m[2])) { const pk = await pack(m[2]); const k = Math.max(0, Math.min(9, +u.searchParams.get('k') || 0)), bl = pk && (m[1] === 'img' ? pk.jpegs[k] : pk.ds[k]); return bl ? send(res, 200, bl, m[1] === 'img' ? 'image/jpeg' : 'application/octet-stream') : send(res, 404, { error: 'missing' }); }
-      if (p === '/api/admin/label' && req.method === 'POST') { const b = JSON.parse((await readBody(req, 8e3)).toString()); const it = idOk(b.id) && await store.get(b.id); if (!it) return send(res, 404, { error: 'missing' });
+      if (p === '/api/admin/label' && req.method === 'POST') { const b = JSON.parse((await readBody(req, 8e3)).toString()); const it = norm(idOk(b.id) && await store.get(b.id)); if (!it) return send(res, 404, { error: 'missing' });
         const L = it.lab || {}, S = b.set || {}; 
         if ('cam' in S) { if (S.cam === null) L.cam = null; else { const q = rectOk(S.cam); if (!q) return send(res, 400, { error: 'bad box' }); L.cam = q; } }
-        if (S.face && typeof S.face === 'object') { L.face = L.face || {}; for (const k of Object.keys(S.face)) { if (!/^[0-5]$/.test(k)) continue; if (S.face[k] === null) L.face[k] = null; else { const q = rectOk(S.face[k]); if (!q) return send(res, 400, { error: 'bad box' }); L.face[k] = q; } } }
+        if (S.face && typeof S.face === 'object') { L.face = L.face || {}; for (const k of Object.keys(S.face)) { if (!/^[0-9]$/.test(k)) continue; if (S.face[k] === null) L.face[k] = null; else { const q = rectOk(S.face[k]); if (!q) return send(res, 400, { error: 'bad box' }); L.face[k] = q; } } }
         for (const k of ['ovr', 'end']) if (k in S) { const v = Math.round(+S[k]); if (!(v >= 1 && v <= 10)) return send(res, 400, { error: 'bad rating' }); L[k] = v; }
         L.ts = Date.now(); it.lab = L; await store.setMeta(it); return send(res, 200, { ok: true }); }
       if ((m = p.match(/^\/api\/admin\/item\/([a-z0-9]+)$/)) && req.method === 'DELETE' && idOk(m[1])) { await store.del(m[1]); return send(res, 200, { ok: true }); }
