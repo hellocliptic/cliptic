@@ -581,7 +581,11 @@ html{scroll-behavior:smooth}button,.tab,.tpl,.lib-main,.clip{cursor:pointer;-web
 .adm-ex .bx{position:absolute;border:2px solid #3ddc97}.adm-ex .xx{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
 
 /* v22 */
-#lab{z-index:170}
+#lab,#rate{z-index:170}
+.adm-tabs{display:flex;gap:6px;margin-bottom:10px}.adm-tabs button{flex:1;border:1px solid #ffffff1f;background:#ffffff0a;color:#fff;border-radius:12px;padding:9px 6px;font:600 13px var(--font);cursor:pointer}.adm-tabs button[aria-pressed=true]{background:#fff;color:#000}.adm-tabs small{opacity:.7;margin-left:4px}
+.labstrip img.on{outline:2px solid #3ddc97}.labstrip img[data-done]{opacity:1;box-shadow:0 0 0 2px #3ddc9788}
+.ratf{display:flex;gap:6px;overflow-x:auto}.ratf img{height:150px;border-radius:10px;flex:none}.ratq{margin:6px 0;font-size:14px;line-height:1.4}.rats{display:block;margin:12px 0;font:600 14px var(--font)}.rats input{width:100%;margin-top:6px}.adm-h{padding-left:18px;font-size:12.5px;opacity:.85}
+.labstrip{display:flex;gap:6px;overflow-x:auto;margin:6px 0}.labstrip img{height:46px;border-radius:6px;cursor:pointer;opacity:.9;flex:none}
 .tos{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fadeIn .4s both;overflow:auto}
 .tos-c{width:min(100%,460px);display:grid;gap:12px;padding:24px 20px 16px;border-radius:30px;background:linear-gradient(160deg,#2a2a2fee,#17171bee);border:1px solid #ffffff1a;box-shadow:0 30px 80px #000b}
 .tos h2{margin:0;font:750 24px var(--font);letter-spacing:-.02em}.tos ul{margin:0;padding-left:18px;display:grid;gap:9px;color:#cfcfd6;font-size:14px;line-height:1.5}.tos b{color:#fff}
@@ -689,10 +693,17 @@ html{scroll-behavior:smooth}button,.tab,.tpl,.lib-main,.clip{cursor:pointer;-web
 <div class="info" id="lab" hidden role="dialog" aria-modal="true" aria-label="Mark webcam"><div class="info-p wide">
   <div class="info-h"><b>Mark the webcam</b><button class="btn ghost sm" id="labx" type="button">Close</button></div>
   <div class="info-b"><p id="labhint">Drag the green box over the webcam, pull the corner to resize.</p>
-    <div class="tm-wrap" id="labwrap"><canvas id="labc"></canvas><div class="tm-r" id="labr"><i class="tm-h" id="labh"></i></div></div>
+    <div class="labstrip" id="labstrip"></div><div class="tm-wrap" id="labwrap"><canvas id="labc"></canvas><div class="tm-r" id="labr"><i class="tm-h" id="labh"></i></div></div>
     <div class="con-r"><button class="btn" id="labyes" type="button">Webcam here</button><button class="btn ghost" id="labno" type="button">No webcam</button></div>
     <div class="con-r"><button class="btn ghost sm" id="labskip" type="button">Skip</button><button class="btn ghost sm" id="labdel" type="button">Delete frame</button><span class="mname" id="labpos"></span></div></div>
 </div></div>
+<div class="info" id="rate" hidden role="dialog" aria-modal="true" aria-label="Rate clip"><div class="info-p wide">
+  <div class="info-h"><b>Rate this clip</b><button class="btn ghost sm" id="ratx" type="button">Close</button></div>
+  <div class="info-b"><div class="ratf" id="ratf"></div><p class="ratq" id="ratft"></p><p class="ratq" id="ratlt"></p><p class="note" id="ratmeta"></p>
+    <label class="rats">Quality of the clip <b id="ratovrv">5</b>/10<input type="range" id="ratovr" min="1" max="10" step="1" value="5"></label>
+    <label class="rats">How well it ends <b id="ratendv">5</b>/10<input type="range" id="ratend" min="1" max="10" step="1" value="5"></label>
+    <div class="con-r"><button class="btn" id="ratsave" type="button">Save and next</button><button class="btn ghost sm" id="ratskip" type="button">Skip</button><button class="btn ghost sm" id="ratdel" type="button">Delete</button><span class="mname" id="ratpos"></span></div>
+  </div></div></div>
 <div class="info" id="adm" hidden role="dialog" aria-modal="true" aria-label="Admin"><div class="info-p wide">
   <div class="info-h"><b id="admt">Admin sign in</b><button class="btn ghost sm" id="admx" type="button">Close</button></div>
   <form id="admlogin" class="info-b" autocomplete="off"><input class="txtin" id="admem" type="email" placeholder="Email" autocomplete="off"><input class="txtin" id="admpw" type="password" placeholder="Password" autocomplete="off"><p id="admerr" class="admerr" hidden></p><button class="btn" id="admgo" type="submit">Sign in</button></form>
@@ -860,7 +871,7 @@ html{scroll-behavior:smooth}button,.tab,.tpl,.lib-main,.clip{cursor:pointer;-web
     <div class="seg" id="seg-share"><button data-v="on" aria-pressed="true">On</button><button data-v="off">Off</button></div>
     <select id="share" class="hid"><option value="on">on</option><option value="off">off</option></select>
     <div class="con-r"><button class="btn ghost sm" data-go="terms" type="button">Terms of Service</button><button class="btn ghost sm" data-go="priv" type="button">Privacy and data</button></div>
-    <p class="note">Your videos are processed on this device and are never uploaded. When sharing is on, one small still frame from the start of a video you add (never the whole video or any audio) can be sent so the webcam finder can learn.</p>
+    <p class="note">Your videos are processed on this device and are never uploaded. When sharing is on, a few small still frames (up to 6) from a video you add, and 3 small frames plus the opening and closing sentence of a few suggested clips (never the whole video or any audio) can be sent so the webcam finder can learn.</p>
   </section>
   <section class="panel crs"><div class="lbl"><span>Credits</span><em class="tag">Beta</em></div>
     <div class="crs-r"><span class="crs-i"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.6-3.5-4-5.5-4a4 4 0 100 8c2 0 3.5-1.4 5.5-4s3.5-4 5.5-4a4 4 0 110 8c-2 0-3.5-1.4-5.5-4z"/></svg></span><div class="acct-t"><b>Unlimited</b><span>No limits during the beta</span></div></div>
@@ -1184,7 +1195,7 @@ const CAM = {rect: null};
    across frames, then look in the four corners for the rectangle whose four sides are best covered by them. */
 
 /* ---- learnable webcam finder: scores candidate boxes with a small logistic model; starts equal to the built-in rule ---- */
-const CAM_AR = [4/3, 16/9, 1, 3/2], CAM_W0 = [-4.5, 3.6, 2.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], NF = 15;
+const CAM_AR = [4/3, 16/9, 1, 3/2], CAM_W0 = [-4.5, 3.6, 2.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], NF = 21;
 const sigm = z => 1/(1 + Math.exp(-z));
 const CAMM = { get(){ try{ const m = JSON.parse(localStorage.getItem('cliptic.cammodel')); return m && m.w && m.w.length === NF ? m : null; }catch{ return null; } }, set(m){ try{ if (m) localStorage.setItem('cliptic.cammodel', JSON.stringify(m)); else localStorage.removeItem('cliptic.cammodel'); }catch{} },
   on(){ try{ return localStorage.getItem('cliptic.camon') !== '0'; }catch{ return true; } }, active(){ const m = this.get(); return m && m.use && this.on() ? m : null; } };
@@ -1196,7 +1207,8 @@ function camCandidates(D, W, H, step, mnMin){
     for (let dx = 1; dx <= 44; dx += step) for (let dy = 1; dy <= 44; dy += step){ const x0 = cor & 1 ? W - dx - w : dx, y0 = cor & 2 ? H - dy - h : dy; if (x0 < 1 || y0 < 1 || x0 + w >= W - 1 || y0 + h >= H - 1) continue;
       let a = 0, b = 0, c = 0, e = 0; for (let x = x0; x < x0 + w; x++){ a += D[y0*W + x]; b += D[(y0 + h)*W + x]; } for (let y = y0; y < y0 + h; y++){ c += D[y*W + x0]; e += D[y*W + x0 + w]; }
       const s0 = a/w, s1 = b/w, s2 = c/h, s3 = e/h, mn = Math.min(s0, s1, s2, s3); if (mn < mnMin) continue; const mean = (s0 + s1 + s2 + s3)/4, inner = box(x0 + 2, y0 + 2, x0 + w - 2, y0 + h - 2)/Math.max(1, (w - 4)*(h - 4));
-      const f = new Float32Array(NF); f[0] = 1; f[1] = mean; f[2] = mn; f[3 + cor] = 1; f[7] = w/W*3; f[8 + ai] = 1; f[12] = (dx - 1)/43; f[13] = (dy - 1)/43; f[14] = inner*3; out.push({x: x0, y: y0, w, h, f}); } }
+      const f = new Float32Array(NF); f[0] = 1; f[1] = mean; f[2] = mn; f[3 + cor] = 1; f[7] = w/W*3; f[8 + ai] = 1; f[12] = (dx - 1)/43; f[13] = (dy - 1)/43; f[14] = inner*3; { const ox0 = Math.max(0, x0 - 3), oy0 = Math.max(0, y0 - 3), ox1 = Math.min(W, x0 + w + 3), oy1 = Math.min(H, y0 + h + 3), oa = (ox1 - ox0)*(oy1 - oy0) - w*h, outer = (box(ox0, oy0, ox1, oy1) - box(x0, y0, x0 + w, y0 + h))/Math.max(1, oa); const mxs = Math.max(s0, s1, s2, s3, .01);
+        f[15] = mn*mn; f[16] = mean*mn; f[17] = (mean - inner)*1.5; f[18] = outer*3; f[19] = mn/mxs; f[20] = w*h/(W*H)*8; } out.push({x: x0, y: y0, w, h, f}); } }
   return out;
 }
 const camDot = (w, f) => { let z = 0; for (let k = 0; k < NF; k++) z += w[k]*f[k]; return z; };
@@ -1212,21 +1224,38 @@ async function persistMapAt(v, around){
   if (nf < 4) return null; const M = new Uint8Array(W*H), D = new Uint8Array(W*H); for (let i = 0; i < M.length; i++) M[i] = edge[i]/nf >= .7 ? 1 : 0;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++){ const i = y*W + x; D[i] = M[i] | M[i - 1] | M[i + 1] | M[i - W] | M[i + W]; } return {D, W, H};
 }
-function fitCam(S){ const w = Float32Array.from(CAM_W0), n = S.length; let np = 0; for (const q of S) np += q.y; const pw = np ? Math.min(30, Math.max(1, (n - np)/np*.5)) : 1;
-  for (let ep = 0; ep < 220; ep++){ const g = new Float32Array(NF); let tot = 0; for (const q of S){ const p = sigm(camDot(w, q.f)), wt = q.y ? pw : 1, d = (p - q.y)*wt; tot += wt; for (let k = 0; k < NF; k++) g[k] += d*q.f[k]; } for (let k = 0; k < NF; k++) w[k] -= .8*(g[k]/tot + .02*(w[k] - CAM_W0[k])); }
+async function fitCam(S, ep = 150){ const w = Float32Array.from(CAM_W0), n = S.length; let np = 0; for (const q of S) np += q.y; const pw = np ? Math.min(30, Math.max(1, (n - np)/np*.5)) : 1;
+  for (let e = 0; e < ep; e++){ const g = new Float32Array(NF); let tot = 0; for (const q of S){ const p = sigm(camDot(w, q.f)), wt = q.y ? pw : 1, d = (p - q.y)*wt; tot += wt; for (let k = 0; k < NF; k++) g[k] += d*q.f[k]; } for (let k = 0; k < NF; k++) w[k] -= .8*(g[k]/tot + .02*(w[k] - CAM_W0[k])); if (e % 25 === 24) await tick(); }
   return w; }
+// ranking fit: learns to put the true box ABOVE every other candidate in the same frame (what detection actually needs)
+async function fitRank(Ss, S, ep = 120){ const w = Float32Array.from(CAM_W0), gs = Ss.filter(a => a.some(q => q.y));
+  if (!gs.length) return w;
+  for (let e = 0; e < ep; e++){ const g = new Float32Array(NF);
+    for (const a of gs){ let mx = -1e9; const z = a.map(q => { const v = camDot(w, q.f); if (v > mx) mx = v; return v; }); let sa = 0, sp = 0; const ex = z.map((v, i) => { const x = Math.exp(v - mx); sa += x; if (a[i].y) sp += x; return x; });
+      for (let i = 0; i < a.length; i++){ const d = ex[i]/sa - (a[i].y ? ex[i]/sp : 0); if (d) for (let k = 0; k < NF; k++) g[k] += d*a[i].f[k]; } }
+    for (let k = 0; k < NF; k++) w[k] -= .25*(g[k]/gs.length + .02*(w[k] - CAM_W0[k])); if (e % 15 === 14) await tick(); }
+  for (let it = 0; it < 80; it++){ let g = 0, tot = 0; for (const q of S){ const wt = q.y ? 8 : 1; g += (sigm(camDot(w, q.f)) - q.y)*wt; tot += wt; } w[0] -= 1.5*g/tot; } // calibrate so the score reads like a probability
+  return w; }
+function flipD(D, W, H){ const o = new Uint8Array(D.length); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) o[y*W + x] = D[y*W + W - 1 - x]; return o; }
 function camSamples(d){ const r = d.x.cam, cs = d.cands; if (!cs.length) return r ? null : []; const sc = cs.map(c => ({c, i: r ? camIou(c, r, d.W, d.H) : 0}));
   let pos = r ? sc.filter(q => q.i >= .55) : []; if (r && !pos.length){ const b = sc.reduce((m, q) => q.i > m.i ? q : m, sc[0]); if (b.i >= .35) pos = [b]; else return null; }
   const neg = sc.filter(q => q.i < .25).map(q => ({q, z: camDot(CAM_W0, q.c.f)})).sort((a, b) => b.z - a.z), hard = neg.slice(0, 200), rest = neg.slice(200); const rnd = []; for (let i = 0; i < 100 && rest.length; i++) rnd.push(rest[Math.floor(Math.random()*rest.length)]);
   return [...pos.map(q => ({f: q.c.f, y: 1})), ...[...hard, ...rnd].map(o => ({f: o.q.c.f, y: 0}))]; }
 function camHit(d, w){ let best = null, bz = -1e9; for (const c of d.cands){ const z = camDot(w, c.f); if (z > bz){ bz = z; best = c; } } const r = d.x.cam; return r ? !!best && camIou(best, r, d.W, d.H) >= .5 : (!best || sigm(bz) < .5); }
 async function trainCam(items, prevVer, setMsg){
-  const data = []; for (let i = 0; i < items.length; i++){ const it = items[i]; setMsg && setMsg(`Preparing example ${i + 1} of ${items.length}…`); const d = {x: {cam: it.cam}, W: it.W, H: it.H, cands: camCandidates(it.D, it.W, it.H, 3, .3)}; d.S = camSamples(d); data.push(d); await tick(); }
-  const use = data.filter(d => d.S !== null), skipped = data.length - use.length; if (use.length < 4) return {n: use.length, skipped, tooFew: true};
-  setMsg && setMsg('Training…'); await tick(); const held = use.length >= 6; let learned = 0, base = 0;
-  for (let i = 0; i < use.length; i++){ base += camHit(use[i], CAM_W0) ? 1 : 0; if (held){ const w = fitCam(use.filter((_, j) => j !== i).flatMap(d => d.S)); learned += camHit(use[i], w) ? 1 : 0; } if (i % 3 === 2) await tick(); }
-  const w = fitCam(use.flatMap(d => d.S)); if (!held) for (const d of use) learned += camHit(d, w) ? 1 : 0;
-  return {w: Array.from(w), n: use.length, skipped, base, learned, total: use.length, held, ver: (prevVer || 0) + 1, ts: Date.now(), use: learned >= base};
+  const sets = [];
+  for (let vi = 0; vi < items.length; vi++){ const it = items[vi]; setMsg && setMsg(`Preparing video ${vi + 1} of ${items.length}…`); const Ds = it.Ds || [it.D];
+    for (let mi = 0; mi < Ds.length; mi++) for (let fl = 0; fl < 2; fl++){ // every edge map, plus its mirror image: more data, and corners don't matter
+      const D = fl ? flipD(Ds[mi], it.W, it.H) : Ds[mi], cam = it.cam && fl ? {x: 1 - it.cam.x - it.cam.w, y: it.cam.y, w: it.cam.w, h: it.cam.h} : it.cam;
+      const d = {vi, fl, x: {cam}, W: it.W, H: it.H, cands: camCandidates(D, it.W, it.H, 3, .3)}; d.S = camSamples(d); if (d.S !== null) sets.push(d); await tick(); } }
+  const orig = sets.filter(d => !d.fl), vids = [...new Set(orig.map(d => d.vi))], nv = vids.length, skipped = items.length - nv; if (nv < 4) return {n: nv, skipped, tooFew: true};
+  const held = nv >= 6, folds = nv < 10 ? nv : 5, fid = new Map(vids.map((v, i) => [v, i % folds]));
+  const score = (w, ds) => { const by = new Map(); for (const d of ds){ const a = by.get(d.vi) || [0, 0]; a[0] += camHit(d, w) ? 1 : 0; a[1]++; by.set(d.vi, a); } let t = 0; for (const [, a] of by) t += a[0]/a[1]; return t; };
+  const fit = (tr, kind) => kind === 'rank' ? fitRank(tr.map(d => d.S), tr.flatMap(d => d.S)) : fitCam(tr.flatMap(d => d.S));
+  const base = score(CAM_W0, orig); let sLog = 0, sRank = 0;
+  if (held) for (let f = 0; f < folds; f++){ setMsg && setMsg(`Testing on videos it has not seen (${f + 1} of ${folds})…`); const tr = sets.filter(d => fid.get(d.vi) !== f), te = orig.filter(d => fid.get(d.vi) === f); if (!te.length) continue; sLog += score(await fit(tr, 'log'), te); sRank += score(await fit(tr, 'rank'), te); await tick(); }
+  const kind = held && sRank > sLog ? 'rank' : 'log'; setMsg && setMsg('Final training…'); const w = await fit(sets, kind), learned = held ? (kind === 'rank' ? sRank : sLog) : score(w, orig);
+  return {w: Array.from(w), n: nv, skipped, base: +base.toFixed(1), learned: +learned.toFixed(1), total: nv, held, kind, maps: orig.length, ver: (prevVer || 0) + 1, ts: Date.now(), use: learned >= base};
 }
 let LASTD = null;
 async function detectCam(file, around){
@@ -1238,13 +1267,15 @@ async function detectCam(file, around){
     const W = 320, H = Math.max(90, Math.round(W*vh/vw)), K = 10;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', {willReadFrequently: true});
     const keep = document.createElement('canvas'); keep.width = 640; keep.height = Math.round(640*vh/vw); let kept = false;
-    const edge = new Float32Array(W*H); let nf = 0;
+    const edge = new Float32Array(W*H); let nf = 0; const VA = [0, 1, 2, 3].map(() => new Float32Array(W*H)), VN = [0, 0, 0, 0], fr = [];
     for (let k = 0; k < K; k++){
       const t = around != null ? clamp(around + (k - (K-1)/2)*.6, 0, dur - .1) : dur*(.08 + .84*k/(K-1));
       try{ await new Promise((res, rej) => { const to = setTimeout(() => rej(new Error('seek')), 5000); v.onseeked = () => { clearTimeout(to); res(); }; v.currentTime = t; }); }catch{ continue; }
       g.drawImage(v, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data, l = new Uint8Array(W*H);
       for (let p = 0, i = 0; i < l.length; p += 4, i++) l[i] = (d[p]*.299 + d[p+1]*.587 + d[p+2]*.114)|0;
-      for (let y = 1; y < H-1; y++) for (let x = 1; x < W-1; x++){ const i = y*W + x; if (Math.abs(l[i+1]-l[i-1]) + Math.abs(l[i+W]-l[i-W]) > 30) edge[i]++; }
+      for (let y = 1; y < H-1; y++) for (let x = 1; x < W-1; x++){ const i = y*W + x; if (Math.abs(l[i+1]-l[i-1]) + Math.abs(l[i+W]-l[i-W]) > 30){ edge[i]++; const m = (k & 1) ? 1 : 0; VA[m][i]++; if (k < 6) VA[2][i]++; if (k >= 4) VA[3][i]++; } }
+      VN[(k & 1) ? 1 : 0]++; if (k < 6) VN[2]++; if (k >= 4) VN[3]++;
+      if (k === 0 || k === 2 || k === 4 || k === 7 || k === 9){ const c = document.createElement('canvas'); c.width = 360; c.height = Math.round(360*vh/vw); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); fr.push(c); }
       nf++; if (k >= K>>1 && !kept){ keep.getContext('2d').drawImage(v, 0, 0, keep.width, keep.height); kept = true; }
       await tick();
     }
@@ -1252,7 +1283,8 @@ async function detectCam(file, around){
     if (nf < 4) return {rect: null, conf: 0, frame: keep};
     const D = new Uint8Array(W*H), M = new Uint8Array(W*H); for (let i = 0; i < M.length; i++) M[i] = edge[i]/nf >= .7 ? 1 : 0;
     for (let y = 1; y < H-1; y++) for (let x = 1; x < W-1; x++){ const i = y*W + x; D[i] = M[i] | M[i-1] | M[i+1] | M[i-W] | M[i+W]; }
-    LASTD = {D, W, H};
+    const Ds = [D]; for (let q = 0; q < 4; q++){ if (VN[q] < 3) continue; const M2 = new Uint8Array(W*H), D2 = new Uint8Array(W*H); for (let i = 0; i < M2.length; i++) M2[i] = VA[q][i]/VN[q] >= .7 ? 1 : 0; for (let y = 1; y < H-1; y++) for (let x = 1; x < W-1; x++){ const i = y*W + x; D2[i] = M2[i] | M2[i-1] | M2[i+1] | M2[i-W] | M2[i+W]; } Ds.push(D2); }
+    LASTD = {D, W, H, Ds, frames: [keep, ...fr]};
     const MD = CAMM.active(); if (MD){ const r = camPick(D, W, H, MD.w); return r ? {rect: {x: r.x/W, y: r.y/H, w: r.w/W, h: r.h/H}, conf: r.conf, frame: keep} : {rect: null, conf: 0, frame: keep}; }
     const cands = [];
     for (let cor = 0; cor < 4; cor++){
@@ -1570,6 +1602,16 @@ function getFaceDet(){
     return {detect: c => (d.detect(c).detections || []).map(x => { const b = x.boundingBox; return {x: (b.originX + b.width/2)/c.width, y: (b.originY + b.height/2)/c.height, w: b.width/c.width, h: b.height/c.height}; })};
   })().catch(() => null);
 }
+const FNF = 12, FGW = 32, FGH = 18, FACEM = { get(){ try{ const m = JSON.parse(localStorage.getItem('cliptic.facemodel')); return m && m.w && m.w.length === FNF ? m : null; }catch{ return null; } }, active(){ const m = this.get(); return m && m.use ? m : null; } };
+let _fc = null;
+function faceFeat(src){ if (!_fc){ _fc = document.createElement('canvas'); _fc.width = FGW; _fc.height = FGH; } const g = _fc.getContext('2d', {willReadFrequently: true}); g.imageSmoothingEnabled = true; g.drawImage(src, 0, 0, FGW, FGH); const d = g.getImageData(0, 0, FGW, FGH).data, Y = new Float32Array(FGW*FGH), F = new Float32Array(FGW*FGH*FNF);
+  for (let i = 0; i < Y.length; i++) Y[i] = d[i*4]*.299 + d[i*4 + 1]*.587 + d[i*4 + 2]*.114;
+  for (let r = 0; r < FGH; r++) for (let c = 0; c < FGW; c++){ const i = r*FGW + c, R = d[i*4], G = d[i*4 + 1], B = d[i*4 + 2], cb = 128 - .168736*R - .331264*G + .5*B, cr = 128 + .5*R - .418688*G - .081312*B;
+    const X = (c + .5)/FGW*2 - 1, Yy = (r + .5)/FGH*2 - 1, skin = Math.exp(-(((cb - 102)/16)**2 + ((cr - 153)/16)**2)/2), gx = Y[r*FGW + Math.min(FGW - 1, c + 1)] - Y[r*FGW + Math.max(0, c - 1)], gy = Y[Math.min(FGH - 1, r + 1)*FGW + c] - Y[Math.max(0, r - 1)*FGW + c], mx = Math.max(R, G, B), mn = Math.min(R, G, B), o = i*FNF;
+    F[o] = 1; F[o + 1] = X; F[o + 2] = Yy; F[o + 3] = X*X; F[o + 4] = Yy*Yy; F[o + 5] = X*Yy; F[o + 6] = skin; F[o + 7] = cr/255; F[o + 8] = cb/255; F[o + 9] = Y[i]/255; F[o + 10] = Math.min(1, (Math.abs(gx) + Math.abs(gy))/255*2); F[o + 11] = (mx - mn)/255; }
+  return F; }
+function facePick(w, F){ const n = FGW*FGH, p = new Float32Array(n); let mx = 0; for (let i = 0; i < n; i++){ let z = 0; const o = i*FNF; for (let k = 0; k < FNF; k++) z += w[k]*F[o + k]; p[i] = sigm(z); if (p[i] > mx) mx = p[i]; }
+  if (mx < .05) return null; let sx = 0, sy = 0, sw = 0; for (let i = 0; i < n; i++) if (p[i] >= mx*.5){ const q = p[i]*p[i]; sx += q*((i % FGW) + .5)/FGW; sy += q*(Math.floor(i/FGW) + .5)/FGH; sw += q; } return {x: sx/sw, y: sy/sw, conf: mx}; }
 async function sampleFrames(draw, cfg){
   const v = $('av'); const dur = JM.dur/1000;
   const N = Math.floor(clamp(dur/3.5, 16, 70)); const step = dur/N;
@@ -1578,7 +1620,7 @@ async function sampleFrames(draw, cfg){
   const hists = [], motion = new Float32Array(N), mx = new Float32Array(N).fill(.5), face = new Float32Array(N), fx = new Float32Array(N).fill(-1), times = [];
   let det = null; if (!cfg || cfg.face !== 'off'){ draw(3, 0, 'Loading face detector…'); det = await Promise.race([getFaceDet(), new Promise(r => setTimeout(() => r(null), 25000))]); }
   const cvF = document.createElement('canvas'); cvF.width = 320; cvF.height = 180; const gF = cvF.getContext('2d', {willReadFrequently: true}), fy = new Float32Array(N).fill(-1), fh = new Float32Array(N);
-  let prev = null, seekFail = 0;
+  let prev = null, seekFail = 0; const FM = FACEM.active();
   for (let i = 0; i < N; i++){
     chk(); const t = Math.min(dur - .05, i*step + step/2); times.push(t*1000);
     try{
@@ -1591,6 +1633,7 @@ async function sampleFrames(draw, cfg){
         motion[i] = s/luma.length/255; let cs = 0, cw = 0; for (let x = 0; x < 64; x++){ cs += col[x]*x; cw += col[x]; } if (cw > 64*4) mx[i] = cs/cw/63; }
       prev = luma;
       if (det){ try{ gF.drawImage(v, 0, 0, 320, 180); const ds = det.detect(cvF).sort((a, b) => b.w*b.h - a.w*a.h); if (ds.length){ face[i] = 1; fx[i] = ds[0].x; fy[i] = ds[0].y; fh[i] = ds[0].h; } else face[i] = 0; }catch{ det = null; } }
+      if (FM && (fx[i] < 0 || FM.mode === 'primary')){ try{ gF.drawImage(v, 0, 0, 320, 180); const q = facePick(FM.w, faceFeat(cvF)); if (q && q.conf > .6){ fx[i] = q.x; fy[i] = q.y; face[i] = 1; } }catch{} }   // learned from the admin's face marks
       if (fd && !det){ try{ const f = await fd.detect(cv); face[i] = f.length ? 1 : 0; if (f.length){ const b = f.sort((a,b)=>b.boundingBox.width-a.boundingBox.width)[0].boundingBox; fx[i] = (b.x + b.width/2)/64; } }catch{ fd = null; } }
     }catch(e){ if (e instanceof Cancelled) throw e; seekFail++; hists.push(hists.at(-1) || new Float32Array(16)); if (seekFail > N/4) throw new Error('Could not read frames from this video in the browser.'); }
     if (i % 4 === 0){ draw(3, i/N, `Frame ${i+1} of ${N}`); await tick(); }
@@ -1686,9 +1729,14 @@ function completeSpan(units, i0, i1, cfg, hasText){
   }
   return [i0, i1];
 }
+const CB = ['hook', 'interest', 'completeness', 'emotion', 'payoff', 'duration', 'pacing', 'visual', 'topic'];
+function clipVec(B, hasText, ek, durMs, cfg, base){ const v = CB.map(k => B[k] == null ? .5 : B[k]); v.push(hasText ? 1 : 0, ek === 'sentence' ? 1 : 0, ek === 'pause' ? 1 : 0, Math.min(1.5, durMs/Math.max(1, cfg.max)), base, base*base); return v; }
+const CLIPM = { get(){ try{ const m = JSON.parse(localStorage.getItem('cliptic.clipmodel')); return m && m.wo && m.we && m.wo.length === 16 && m.we.length === 16 ? m : null; }catch{ return null; } }, active(){ const m = this.get(); return m && m.use ? m : null; } };
+const dotb = (w, v) => { let z = w[v.length]; for (let i = 0; i < v.length; i++) z += w[i]*v[i]; return z; };
+const clipPred = (m, v) => ({o: clamp(dotb(m.wo, v), 1, 10), e: clamp(dotb(m.we, v), 1, 10)});
 function rankFor(R, dur, cfg, rng){
   const W_ = R.words || [], hasText = W_.length > 4; let units = hasText ? sentencesOf(W_) : R.units; if (rng) units = units.filter(u => u.s >= rng[0] - 200 && u.e <= rng[1] + 200); const tb = hasText ? topicBounds(units) : null;
-  let cands = [], relaxed = false;
+  let cands = [], relaxed = false; const CM = CLIPM.active();
   for (let pass = 0; pass < 2 && !cands.length; pass++){
   const minMs = pass ? cfg.min/2 : cfg.min; relaxed = pass === 1;
   for (let i = 0; i < units.length; i++) for (let j = i; j < units.length; j++){
@@ -1707,7 +1755,9 @@ function rankFor(R, dur, cfg, rng){
     if (R.hasAudio) B.pacing = f.pacing; B.visual = f.visual; if (tb) B.topic = topicFit(tb, units.length, i, j);
     const W = {topic:.08, hook:.18, interest:.14, completeness:.16, emotion:.18, payoff:.10, duration:.06, pacing:.10, visual:.14};
     let raw = 0, tot = 0; for (const k in B){ raw += B[k]*W[k]; tot += W[k]; }
-    cands.push({s, e, span, B, raw: raw/tot, reasons: [...new Set(rs)], hasText});
+    const base = raw/tot, ek = hasText && endsSentence(span.at(-1).words.at(-1)) ? 'sentence' : (gapAfter >= 400 ? 'pause' : 'open'), vec = clipVec(B, hasText, ek, dur, cfg, base); let rr = base;
+    if (CM){ const q = clipPred(CM, vec); rr = base*.3 + .7*((.65*q.o + .35*q.e)/10); }   // learned from the admin's 1 to 10 ratings
+    cands.push({s, e, span, B, raw: rr, base, vec, reasons: [...new Set(rs)], hasText});
   }
   }
   if (!cands.length) return {clips: [], relaxed};
@@ -1724,10 +1774,11 @@ function rankFor(R, dur, cfg, rng){
     const prevE = i0 > 0 ? units[i0-1].e : 0, nextS = units[i1+1]?.s ?? dur;
     const sp = units.slice(i0, i1+1), s0 = sp[0].s, e0 = sp.at(-1).e, lastU = sp.at(-1);
     const terminal = hasText ? endsSentence(lastU.words.at(-1)) : false, pause = (nextS - e0) >= 400 || i1 === units.length-1;
-    const cl2 = {...c, span: sp, s: Math.max(0, Math.max(s0 - 300, (prevE + s0)/2)), e: Math.min(dur, Math.min(e0 + 450, (e0 + nextS)/2)), endKind: terminal ? 'sentence' : pause ? 'pause' : 'open'};
+    const cl2 = {...c, span: sp, s: Math.max(0, Math.max(s0 - 300, (prevE + s0)/2)), e: Math.min(dur, Math.min(e0 + 450, (e0 + nextS)/2)), endKind: terminal ? 'sentence' : pause ? 'pause' : 'open'}; cl2.vec = clipVec(c.B, hasText, cl2.endKind, cl2.e - cl2.s, cfg, c.base);
     if (!done.some(p => iou(p, cl2) > .15)) done.push(cl2);
   }
-  return {clips: done.sort((a,b)=>b.score-a.score), relaxed};
+  const rest = cands.filter(c => !done.some(p => iou(p, c) > .5)), extra = []; for (let i = 0; i < 2 && rest.length; i++) extra.push(rest.splice(Math.floor(Math.random()*rest.length), 1)[0]);   // a few ordinary candidates too, so ratings are not only of the best clips
+  return {clips: done.sort((a,b)=>b.score-a.score), relaxed, extra};
 }
 /* the whole video as one clip (Auto-edit and Captions templates) */
 function wholeClip(R, dur, cfg, rng){
@@ -1739,7 +1790,7 @@ function wholeClip(R, dur, cfg, rng){
 }
 function makeClips(P, R, cfg){
   const r = P.whole ? wholeClip(R, P.dur, cfg, P.range) : rankFor(R, P.dur, cfg, P.range);
-  P.clips = r.clips; P.relaxed = r.relaxed; r.clips.forEach((c, i) => { c.meta = clipMeta(c, i); c.titleOpts = heurTitles(c); });
+  P.clips = r.clips; P.extra = r.extra || []; P.relaxed = r.relaxed; r.clips.forEach((c, i) => { c.meta = clipMeta(c, i); c.titleOpts = heurTitles(c); }); setTimeout(() => shareClips(P).catch(() => {}), 3000);
 }
 function rank(){
   if (!CP || !A) return; makeClips(CP, A, cfgNow()); CLIPS = CP.clips; RELAXED = CP.relaxed; savePJ(CP, true);
@@ -2635,12 +2686,28 @@ const API = () => (window.CLIPTIC_API || localStorage.getItem('cliptic.api') || 
 const u8b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
 const sharing = () => { try{ return localStorage.getItem('cliptic.share') !== '0' && localStorage.getItem('cliptic.tos') === '1'; }catch{ return false; } };
 async function shareFrame(PD, r, ld){
-  const base = API(); if (!base || !PD || PD.shared || !r || !r.frame || !ld || !sharing()) return; PD.shared = true;
-  try{ const f = r.frame, o = document.createElement('canvas'); o.width = 480; o.height = Math.round(480*f.height/f.width); o.getContext('2d').drawImage(f, 0, 0, o.width, o.height);
-    const jb = await new Promise(res => o.toBlob(res, 'image/jpeg', .8)); if (!jb) return;
-    await fetch(base + '/api/contrib', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({tos: '1', jpeg: u8b64(new Uint8Array(await jb.arrayBuffer())), d: u8b64(packD(ld.D)), dw: ld.W, dh: ld.H, vw: PD.meta.w, vh: PD.meta.h, dur: Math.round(PD.meta.dur || 0), auto: r.rect ? {...r.rect, conf: r.conf} : null})}); }catch{}
+  const base = API(); if (!base || !PD || PD.shared || !r || !ld || !sharing()) return; PD.shared = true;
+  try{ const src = (ld.frames && ld.frames.length ? ld.frames : [r.frame]).filter(Boolean).slice(0, 6), jp = [];
+    for (let i = 0; i < src.length; i++){ const f = src[i], o = document.createElement('canvas'); o.width = i ? 360 : 480; o.height = Math.round(o.width*f.height/f.width); o.getContext('2d').drawImage(f, 0, 0, o.width, o.height);
+      const jb = await new Promise(res => o.toBlob(res, 'image/jpeg', i ? .7 : .8)); if (jb) jp.push(u8b64(new Uint8Array(await jb.arrayBuffer()))); }
+    if (!jp.length) return; const ds = (ld.Ds && ld.Ds.length ? ld.Ds : [ld.D]).slice(0, 5).map(D => u8b64(packD(D)));
+    await fetch(base + '/api/contrib', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({tos: '1', jpegs: jp, ds, dw: ld.W, dh: ld.H, vw: PD.meta.w, vh: PD.meta.h, dur: Math.round(PD.meta.dur || 0), auto: r.rect ? {...r.rect, conf: r.conf} : null})}); }catch{}
 }
-(async () => { const base = API(); if (!base) return; try{ const m = await (await fetch(base + '/api/model')).json(); if (m && m.w && m.w.length === NF) CAMM.set(m); }catch{} })();
+async function shareClips(P){
+  const base = API(); if (!base || !P || P.sharedC || P.whole || !sharing() || typeof JF === 'undefined' || !JF) return; P.sharedC = true; if (!P.grp) P.grp = Math.random().toString(36).slice(2, 10);
+  const list = [...(P.clips || []).slice(0, 3).map(c => [c, 1]), ...(P.extra || []).map(c => [c, 0])].filter(([c]) => c.vec && c.vec.length === 15); if (!list.length) return;
+  const url = URL.createObjectURL(JF), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  try{ await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error('video')); setTimeout(() => rej(new Error('timeout')), 15000); }); const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) return;
+    for (const [c, picked] of list){ const cv = document.createElement('canvas'); cv.width = 320; cv.height = Math.round(320*vh/vw); const jp = [];
+      for (const t of [c.s/1000 + .3, (c.s + c.e)/2000, Math.max(c.s/1000 + .4, c.e/1000 - .4)]){ try{ await new Promise((res, rej) => { const to = setTimeout(() => rej(new Error('seek')), 4000); v.onseeked = () => { clearTimeout(to); res(); }; v.currentTime = Math.min(t, v.duration - .05); }); cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height); const b = await new Promise(r => cv.toBlob(r, 'image/jpeg', .7)); if (b) jp.push(u8b64(new Uint8Array(await b.arrayBuffer()))); }catch{} await tick(); }
+      if (!jp.length) continue; const sp = c.span || [], ft = sp[0] && sp[0].text ? sp[0].text : '', lt = sp.length && sp.at(-1).text ? sp.at(-1).text : '';
+      await fetch(base + '/api/contrib', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({tos: '1', kind: 'clip', jpegs: jp, vec: c.vec, ft, lt, dur: Math.round(c.e - c.s), endKind: c.endKind || (c.vec[10] ? 'sentence' : c.vec[11] ? 'pause' : 'open'), score: Math.round(c.score || 0), picked: !!picked, grp: P.grp, vw, vh})}).catch(() => {}); }
+  }catch{} finally{ URL.revokeObjectURL(url); }
+}
+(async () => { const base = API(); if (!base) return; try{ const m = await (await fetch(base + '/api/models')).json();
+  if (m.cam && m.cam.w && m.cam.w.length === NF) CAMM.set(m.cam);
+  try{ if (m.face && m.face.w && m.face.w.length === FNF && m.face.use) localStorage.setItem('cliptic.facemodel', JSON.stringify(m.face)); else localStorage.removeItem('cliptic.facemodel'); }catch{}
+  try{ if (m.clip && m.clip.wo && m.clip.use) localStorage.setItem('cliptic.clipmodel', JSON.stringify(m.clip)); else localStorage.removeItem('cliptic.clipmodel'); }catch{} }catch{} })();
 { const sel = $('share'); let on = true; try{ on = localStorage.getItem('cliptic.share') !== '0'; }catch{} sel.value = on ? 'on' : 'off'; document.querySelectorAll('#seg-share button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === sel.value)));
   sel.addEventListener('change', () => { try{ localStorage.setItem('cliptic.share', sel.value === 'off' ? '0' : '1'); }catch{} }); }
 (() => {
@@ -2650,10 +2717,42 @@ async function shareFrame(PD, r, ld){
   $('tosyes').onclick = () => fin(true); $('tosno').onclick = () => fin(false); $('tosread').onclick = () => $('info') && window.__openInfo && window.__openInfo('terms');
   setTimeout(show, 900);
 })();
+async function fitLin(S, n, ep = 160){ const w = new Float32Array(n); let np = 0; for (const q of S) np += q.y; const pw = np ? Math.min(40, Math.max(1, (S.length - np)/np*.4)) : 1;
+  for (let e = 0; e < ep; e++){ const g = new Float32Array(n); let tot = 0; for (const q of S){ let z = 0; for (let k = 0; k < n; k++) z += w[k]*q.f[k]; const wt = q.y ? pw : 1, d = (sigm(z) - q.y)*wt; tot += wt; for (let k = 0; k < n; k++) g[k] += d*q.f[k]; } for (let k = 0; k < n; k++) w[k] -= .9*(g[k]/tot + .003*w[k]); if (e % 20 === 19) await tick(); }
+  return w; }
+function faceSamples(it){ const out = [], b = it.box, neg = []; for (let i = 0; i < FGW*FGH; i++){ const px = ((i % FGW) + .5)/FGW, py = (Math.floor(i/FGW) + .5)/FGH, f = it.F.subarray(i*FNF, i*FNF + FNF);
+    if (b){ const inn = px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h, near = px >= b.x - b.w*.4 && px <= b.x + b.w*1.4 && py >= b.y - b.h*.4 && py <= b.y + b.h*1.4; if (inn) out.push({f, y: 1}); else if (!near) neg.push({f, y: 0}); } else neg.push({f, y: 0}); }
+  for (let i = 0; i < 90 && neg.length; i++) out.push(neg.splice(Math.floor(Math.random()*neg.length), 1)[0]); return out; }
+async function trainFace(items, prevVer, setMsg){
+  const lab = items.filter(x => x.box), vids = [...new Set(items.map(x => x.vid))]; if (lab.length < 12 || vids.length < 4) return {tooFew: true, n: lab.length};
+  setMsg && setMsg('Looking for the app\'s own face detector to compare against…'); let det = null; try{ det = await Promise.race([getFaceDet(), new Promise(r => setTimeout(() => r(null), 20000))]); }catch{}
+  for (const x of items) x.S = faceSamples(x);
+  const folds = Math.min(5, vids.length), fid = new Map(vids.map((v, i) => [v, i % folds])); const ev = {L: [0, 0, 0], D: [0, 0, 0], C: [0, 0, 0]}, hit = (px, py, b) => Math.abs(px - (b.x + b.w/2)) < .1 && Math.abs(py - (b.y + b.h/2)) < .15;
+  const add = (a, px, py, b) => { const ex = px == null ? .5 : Math.abs(px - (b.x + b.w/2)); a[0] += ex; a[1] += px != null && hit(px, py, b) ? 1 : 0; a[2]++; };
+  for (let f = 0; f < folds; f++){ setMsg && setMsg(`Testing on frames from videos it has not seen (${f + 1} of ${folds})…`); const tr = items.filter(x => fid.get(x.vid) !== f).flatMap(x => x.S), te = lab.filter(x => fid.get(x.vid) === f); if (!te.length) continue; const w = await fitLin(tr, FNF);
+    for (const x of te){ const p = facePick(w, x.F); add(ev.L, p && p.conf > .5 ? p.x : null, p && p.y, x.box); add(ev.C, .5, .4, x.box); if (det){ try{ const ds = det.detect(x.cv).sort((a, b) => b.w*b.h - a.w*a.h); add(ev.D, ds[0] ? ds[0].x : null, ds[0] ? ds[0].y : 0, x.box); }catch{ add(ev.D, null, 0, x.box); } } } await tick(); }
+  const pct = a => a[2] ? Math.round(100*a[1]/a[2]) : 0, err = a => a[2] ? a[0]/a[2] : 1; setMsg && setMsg('Final training…'); const w = await fitLin(items.flatMap(x => x.S), FNF);
+  const ref = det && ev.D[2] ? ev.D : ev.C, mode = det && ev.D[2] && err(ev.L) < err(ev.D)*.9 && pct(ev.L) > pct(ev.D) ? 'primary' : (pct(ev.L) > pct(ev.C) + 5 ? 'fallback' : 'off');
+  return {w: Array.from(w), n: lab.length, base: pct(ref), learned: pct(ev.L), total: 100, held: true, kind: mode, mode, detector: !!det, errL: +err(ev.L).toFixed(3), errD: det ? +err(ev.D).toFixed(3) : null, errC: +err(ev.C).toFixed(3), use: mode !== 'off', ver: (prevVer || 0) + 1, ts: Date.now()}; }
+function solveRidge(X, y, lam){ const n = X[0].length, A = Array.from({length: n}, () => new Float64Array(n + 1));
+  for (let r = 0; r < X.length; r++){ const x = X[r]; for (let i = 0; i < n; i++){ for (let j = 0; j < n; j++) A[i][j] += x[i]*x[j]; A[i][n] += x[i]*y[r]; } } for (let i = 0; i < n - 1; i++) A[i][i] += lam;
+  for (let c = 0; c < n; c++){ let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; const d = A[c][c] || 1e-9; for (let j = c; j <= n; j++) A[c][j] /= d; for (let r = 0; r < n; r++) if (r !== c){ const f = A[r][c]; if (f) for (let j = c; j <= n; j++) A[r][j] -= f*A[c][j]; } }
+  return A.map(r => r[n]); }
+function spearman(a, b){ const rk = v => { const ix = v.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]), r = new Float64Array(v.length); for (let i = 0; i < ix.length;){ let j = i; while (j + 1 < ix.length && ix[j + 1][0] === ix[i][0]) j++; for (let k = i; k <= j; k++) r[ix[k][1]] = (i + j)/2; i = j + 1; } return r; };
+  const x = rk(a), y = rk(b), n = x.length; let mx = 0, my = 0; for (let i = 0; i < n; i++){ mx += x[i]; my += y[i]; } mx /= n; my /= n; let sxy = 0, sx = 0, sy = 0; for (let i = 0; i < n; i++){ sxy += (x[i] - mx)*(y[i] - my); sx += (x[i] - mx)**2; sy += (y[i] - my)**2; } return sx && sy ? sxy/Math.sqrt(sx*sy) : 0; }
+async function trainClip(items, prevVer, setMsg){
+  const n = items.length; if (n < 12) return {tooFew: true, n}; const X = items.map(x => [...x.vec, 1]), yo = items.map(x => x.ovr), ye = items.map(x => x.end), lam = 3;
+  const held = n >= 15, folds = 5, grp = [...new Set(items.map(x => x.grp))], fid = new Map(grp.map((g, i) => [g, i % folds])), po = new Array(n).fill(5), pe = new Array(n).fill(5);
+  if (held) for (let f = 0; f < folds; f++){ setMsg && setMsg(`Testing on clips from videos it has not seen (${f + 1} of ${folds})…`); const tr = [], te = []; items.forEach((x, i) => (fid.get(x.grp) === f ? te : tr).push(i)); if (tr.length < 8 || !te.length) continue;
+    const wo = solveRidge(tr.map(i => X[i]), tr.map(i => yo[i]), lam), we = solveRidge(tr.map(i => X[i]), tr.map(i => ye[i]), lam); for (const i of te){ po[i] = dotb(wo, items[i].vec); pe[i] = dotb(we, items[i].vec); } await tick(); }
+  const wo = solveRidge(X, yo, lam), we = solveRidge(X, ye, lam); if (!held) items.forEach((x, i) => { po[i] = dotb(wo, x.vec); pe[i] = dotb(we, x.vec); });
+  const so = spearman(po, yo), se = spearman(pe, ye), bo = spearman(items.map(x => x.vec[13]), yo), be = spearman(items.map(x => x.vec[10]*2 + x.vec[11]), ye), mae = (p, y) => p.reduce((s, v, i) => s + Math.abs(v - y[i]), 0)/n;
+  const learned = (so + se)/2, base = (bo + be)/2;
+  return {wo: Array.from(wo), we: Array.from(we), n, base: +base.toFixed(2), learned: +learned.toFixed(2), total: 1, held, kind: 'ridge', so: +so.toFixed(2), se: +se.toFixed(2), bo: +bo.toFixed(2), be: +be.toFixed(2), maeO: +mae(po, yo).toFixed(2), maeE: +mae(pe, ye).toFixed(2), use: held && learned >= .25 && learned > base + .05, ver: (prevVer || 0) + 1, ts: Date.now()}; }
 (() => {
-  const adm = $('adm'), lab = $('lab'); let tok = null, urls = [], LIST = [], view = 'new', shown = 60, LAB = {i: -1, rect: null}, trained = null;
+  const adm = $('adm'), lab = $('lab'), rate = $('rate'); let tok = null, urls = [], LIST = [], TAB = 'cam', MODELS = {}, view = 'new', shown = 40, LAB = {i: -1, k: 0, rect: null}, RT = {i: -1}; const trained = {};
   try{ tok = sessionStorage.getItem('cliptic.admtok'); }catch{}
-  const call = async (path, opt = {}) => { const base = API(); if (!base) throw new Error('No server address yet. Set API_BASE in index.html (see the server README).'); const r = await fetch(base + path, {...opt, headers: {...(opt.headers || {}), ...(tok ? {authorization: 'Bearer ' + tok} : {}), 'content-type': 'application/json'}});
+  const call = async (path, opt = {}) => { const base = API(); if (!base) throw new Error('No server address.'); const r = await fetch(base + path, {...opt, headers: {...(opt.headers || {}), ...(tok ? {authorization: 'Bearer ' + tok} : {}), 'content-type': 'application/json'}});
     if (r.status === 401 && tok){ tok = null; try{ sessionStorage.removeItem('cliptic.admtok'); }catch{} } return r; };
   const clearUrls = () => { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; };
   const close = () => { adm.hidden = true; clearUrls(); $('admpw').value = ''; };
@@ -2663,55 +2762,103 @@ async function shareFrame(PD, r, ld){
   $('admlogin').addEventListener('submit', async e => { e.preventDefault(); const b = $('admgo'); b.disabled = true; $('admerr').hidden = true;
     try{ const r = await call('/api/admin/login', {method: 'POST', body: JSON.stringify({email: $('admem').value, password: $('admpw').value})}); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Sign in failed.'); tok = j.token; try{ sessionStorage.setItem('cliptic.admtok', tok); }catch{} $('admpw').value = ''; render(); }
     catch(err){ $('admerr').textContent = err.message || 'Sign in failed.'; $('admerr').hidden = false; } b.disabled = false; });
+  const isC = x => x.kind === 'c', fcount = x => Object.keys((x.lab && x.lab.face) || {}).length;
+  const DONE = {cam: x => !isC(x) && x.lab && x.lab.cam !== undefined, face: x => !isC(x) && fcount(x) >= (x.nf || 1), clip: x => isC(x) && x.lab && x.lab.ovr > 0};
+  const POOL = {cam: x => !isC(x), face: x => !isC(x), clip: isC}, NAME = {cam: 'Webcam', face: 'Face', clip: 'Clip rating'}, UNIT = {cam: 'videos', face: 'videos', clip: 'clips'};
+  const HELP = {cam: 'You mark the webcam once per video (the other frames are there so you can check it). Needs at least 4 usable videos; tested on videos it did not train on from 6 up. Training uses every edge map and its mirror image.',
+    face: 'You mark the main person\'s face on EVERY frame (or "No face"). Needs at least 12 marked faces from 4 or more videos. It is compared with the app\'s own face detector on videos it did not train on.',
+    clip: 'You rate each clip 1 to 10 for quality and 1 to 10 for how well it ends. Needs at least 12 rated clips (15 or more for a fair test). It learns which clips to rank higher and is tested on videos it did not train on.'};
+  const nextPending = from => { const f = DONE[TAB], p = POOL[TAB]; const j = LIST.findIndex((x, k) => k > from && p(x) && !f(x)); return j >= 0 ? j : LIST.findIndex(x => p(x) && !f(x)); };
   async function render(){ $('admt').textContent = 'Train'; $('admlogin').hidden = true; const B = $('admbody'); B.hidden = false; clearUrls();
-    let d; try{ const r = await call('/api/admin/list'); if (r.status === 401){ return window.openAdmin(); } d = await r.json(); }catch(err){ B.innerHTML = `<p class="admerr">${esc(err.message)}</p>`; return; }
-    LIST = d.items; const pending = LIST.filter(x => !x.label), shownList = (view === 'new' ? pending : LIST).slice(0, shown);
-    B.innerHTML = `<div class="adm-g"><div><b>${d.total}</b><span>frames from users</span></div><div><b>${pending.length}</b><span>waiting to be marked</span></div><div><b>${d.withCam}</b><span>marked with webcam</span></div><div><b>${d.labeled - d.withCam}</b><span>marked no webcam</span></div></div>
+    let d; try{ const [r, m] = await Promise.all([call('/api/admin/list'), call('/api/admin/models')]); if (r.status === 401) return window.openAdmin(); d = await r.json(); MODELS = m.ok ? await m.json() : {}; }catch(err){ B.innerHTML = `<p class="admerr">${esc(err.message)}</p>`; return; }
+    LIST = d.items; const pool = LIST.filter(POOL[TAB]), pending = pool.filter(x => !DONE[TAB](x)), list = (view === 'new' ? pending : pool).slice(0, shown), md = MODELS[TAB] || {hist: []};
+    const tabs = ['cam', 'face', 'clip'].map(t => `<button type="button" data-t="${t}" aria-pressed="${t === TAB}">${NAME[t]} <small>${LIST.filter(POOL[t]).filter(x => !DONE[t](x)).length}</small></button>`).join('');
+    const hist = (md.hist || []).slice(-6).reverse().map(h => h.rolledBack ? `<li>v${h.ver}: rolled back to the earlier version</li>` : `<li>v${h.ver} · ${new Date(h.ts).toLocaleDateString()} · ${h.learned} vs ${h.base} (${h.held ? 'tested on unseen data' : 'not tested on unseen data'}) · ${h.use ? 'in use' : 'not used'}</li>`).join('');
+    B.innerHTML = `<div class="adm-tabs">${tabs}</div>
+      <div class="adm-g"><div><b>${pool.length}</b><span>${UNIT[TAB]} from users</span></div><div><b>${pending.length}</b><span>waiting to be marked</span></div><div><b>${pool.length - pending.length}</b><span>marked</span></div><div><b>${md.ver ? 'v' + md.ver : '-'}</b><span>published${md.ver ? (md.use ? ' (in use)' : ' (not used)') : ''}</span></div></div>
       <div class="con-r"><button class="btn" id="admlab" type="button"${pending.length ? '' : ' disabled'}>Mark next</button><button class="btn ghost" id="admview" type="button">${view === 'new' ? 'Show all' : 'Show unmarked'}</button></div>
-      <div class="adm-ex" id="admex">${shownList.length ? '' : '<p>Nothing here yet.</p>'}</div>${(view === 'new' ? pending : LIST).length > shown ? '<button class="btn ghost sm" id="admmore" type="button">Show more</button>' : ''}
-      <h5>Train the webcam finder</h5><div class="adm-note" id="admtr">Marked frames are used to train a small model. Publishing sends it to every user's app. Needs at least 4 usable marked frames; results are tested on frames it did not train on once there are 6 or more.</div>
-      <div class="con-r"><button class="btn" id="admtrain" type="button">Train</button><button class="btn ghost" id="admpub" type="button" disabled>Publish to all users</button></div>
+      <div class="adm-ex" id="admex">${list.length ? '' : '<p>Nothing here yet.</p>'}</div>${(view === 'new' ? pending : pool).length > shown ? '<button class="btn ghost sm" id="admmore" type="button">Show more</button>' : ''}
+      <h5>Train: ${NAME[TAB]}</h5><div class="adm-note" id="admtr">${HELP[TAB]}</div>
+      <div class="con-r"><button class="btn" id="admtrain" type="button">Train</button><button class="btn ghost" id="admpub" type="button"${trained[TAB] ? '' : ' disabled'}>Publish to all users</button><button class="btn ghost" id="admroll" type="button"${md.hasPrev ? '' : ' disabled'}>Roll back</button></div>
+      ${hist ? `<h5>Versions</h5><ul class="adm-h">${hist}</ul>` : ''}
       <div class="con-r"><button class="btn ghost sm" id="admexp" type="button">Export JSON</button><button class="btn ghost sm" id="admout" type="button">Sign out</button></div>`;
-    const box = $('admex'); for (const x of shownList){ const f = document.createElement('figure'); f.className = x.label ? (x.label.cam ? 'lb' : 'ln') : ''; f.dataset.id = x.id; f.innerHTML = `<div class="im" style="position:relative"><img alt=""></div><figcaption><span>${x.label ? (x.label.cam ? 'webcam' : 'none') : 'unmarked'}</span><span>${x.vw}x${x.vh}</span></figcaption>`; box.appendChild(f);
-      call('/api/admin/img/' + x.id).then(r => r.blob()).then(b => { const u = URL.createObjectURL(b); urls.push(u); f.querySelector('img').src = u; if (x.label && x.label.cam){ const c = x.label.cam, i = document.createElement('i'); i.className = 'bx'; i.style.cssText = `left:${c.x*100}%;top:${c.y*100}%;width:${c.w*100}%;height:${c.h*100}%`; f.querySelector('.im').appendChild(i); } }).catch(() => {}); }
-    box.onclick = e => { const f = e.target.closest('figure'); if (f) openLab(LIST.findIndex(x => x.id === f.dataset.id)); };
-    $('admlab').onclick = () => { const i = LIST.findIndex(x => !x.label); if (i >= 0) openLab(i); }; $('admview').onclick = () => { view = view === 'new' ? 'all' : 'new'; render(); };
-    if ($('admmore')) $('admmore').onclick = () => { shown += 60; render(); };
+    B.querySelectorAll('.adm-tabs button').forEach(b => b.onclick = () => { TAB = b.dataset.t; view = 'new'; shown = 40; render(); });
+    const box = $('admex'); for (const x of list){ const f = document.createElement('figure'), L = x.lab || {}; const st = TAB === 'cam' ? (L.cam === undefined ? 'unmarked' : L.cam ? 'webcam' : 'none') : TAB === 'face' ? `${fcount(x)}/${x.nf || 1} frames` : (L.ovr ? `${L.ovr}/10 · end ${L.end}/10` : 'unrated');
+      f.className = DONE[TAB](x) ? 'lb' : ''; f.dataset.id = x.id; f.innerHTML = `<div class="im" style="position:relative"><img alt=""></div><figcaption><span>${st}</span><span>${isC(x) ? Math.round((x.dur || 0)/1000) + ' s' : x.vw + 'x' + x.vh}</span></figcaption>`; box.appendChild(f);
+      call('/api/admin/img/' + x.id).then(r => r.blob()).then(b => { const u = URL.createObjectURL(b); urls.push(u); f.querySelector('img').src = u; const c = TAB === 'cam' ? L.cam : TAB === 'face' && L.face ? L.face[0] : null; if (c){ const i = document.createElement('i'); i.className = 'bx'; i.style.cssText = `left:${c.x*100}%;top:${c.y*100}%;width:${c.w*100}%;height:${c.h*100}%`; f.querySelector('.im').appendChild(i); } }).catch(() => {}); }
+    box.onclick = e => { const f = e.target.closest('figure'); if (f) open(LIST.findIndex(x => x.id === f.dataset.id)); };
+    $('admlab').onclick = () => { const i = LIST.findIndex(x => POOL[TAB](x) && !DONE[TAB](x)); if (i >= 0) open(i); }; $('admview').onclick = () => { view = view === 'new' ? 'all' : 'new'; render(); };
+    if ($('admmore')) $('admmore').onclick = () => { shown += 40; render(); };
     $('admout').onclick = () => { tok = null; try{ sessionStorage.removeItem('cliptic.admtok'); }catch{} close(); };
-    $('admexp').onclick = async () => { const r = await call('/api/admin/export'); const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'cliptic-training-frames.json'; document.body.appendChild(a); a.click(); a.remove(); };
-    $('admtrain').onclick = async () => { const note = $('admtr'), btn = $('admtrain'); btn.disabled = true; try{ const lbl = LIST.filter(x => x.label); const items = [];
-        for (let i = 0; i < lbl.length; i++){ note.textContent = `Loading marked frame ${i + 1} of ${lbl.length}…`; const x = lbl[i], r = await call('/api/admin/d/' + x.id); if (!r.ok) continue; items.push({cam: x.label.cam, W: x.dw, H: x.dh, D: unpackD(new Uint8Array(await r.arrayBuffer()), x.dw*x.dh)}); }
-        let pv = 0; try{ pv = (await (await call('/api/model')).json()).ver || 0; }catch{} const r = await trainCam(items, pv, t => { note.textContent = t; });
-        if (r.tooFew){ note.textContent = `Need at least 4 usable marked frames (have ${r.n}). Mark more, from different videos and layouts.`; trained = null; }
-        else { trained = r; note.textContent = `Version ${r.ver}: found the right box in ${r.learned} of ${r.total} (${r.held ? 'tested on frames it had not seen' : 'tested on its own training frames, so optimistic'}); the built-in rule got ${r.base} of ${r.total}.${r.use ? ' Ready to publish.' : ' Not better than the built-in rule, so it will not be used if published.'}${r.skipped ? ` ${r.skipped} skipped (box not near a corner).` : ''}`; $('admpub').disabled = false; }
-      }catch(err){ note.textContent = 'Training failed: ' + (err.message || err); } btn.disabled = false; };
-    $('admpub').onclick = async () => { if (!trained) return; const r = await call('/api/admin/model', {method: 'POST', body: JSON.stringify({model: trained})}); $('admtr').textContent = r.ok ? 'Published. Users get it the next time they open the app.' : 'Publish failed.'; };
+    $('admexp').onclick = async () => { const r = await call('/api/admin/export'); const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'cliptic-training-data.json'; document.body.appendChild(a); a.click(); a.remove(); };
+    $('admtrain').onclick = () => trainTab();
+    $('admpub').onclick = async () => { const m = trained[TAB]; if (!m) return; const r = await call('/api/admin/model', {method: 'POST', body: JSON.stringify({task: TAB, model: m})}); $('admtr').textContent = r.ok ? 'Published. Users get it the next time they open the app.' : 'Publish failed.'; if (r.ok){ trained[TAB] = null; setTimeout(render, 900); } };
+    $('admroll').onclick = async () => { if (!confirm('Go back to the previous published version?')) return; const r = await call('/api/admin/rollback', {method: 'POST', body: JSON.stringify({task: TAB})}); $('admtr').textContent = r.ok ? 'Rolled back.' : 'Roll back failed.'; setTimeout(render, 700); };
   }
-  // ---- labeller ----
+  const prevVer = () => (MODELS[TAB] && MODELS[TAB].ver) || 0;
+  async function img(x, k){ const r = await call('/api/admin/img/' + x.id + '?k=' + k); return createImageBitmap(await r.blob()); }
+  async function trainTab(){ const note = $('admtr'), btn = $('admtrain'); btn.disabled = true; const t = TAB;
+    try{ let r;
+      if (t === 'cam'){ const lbl = LIST.filter(x => DONE.cam(x)), items = [];
+        for (let i = 0; i < lbl.length; i++){ note.textContent = `Loading marked video ${i + 1} of ${lbl.length}…`; const x = lbl[i], Ds = []; for (let k = 0; k < (x.nd || 1); k++){ const q = await call('/api/admin/d/' + x.id + '?k=' + k); if (q.ok) Ds.push(unpackD(new Uint8Array(await q.arrayBuffer()), x.dw*x.dh)); } if (Ds.length) items.push({cam: x.lab.cam, W: x.dw, H: x.dh, Ds}); }
+        r = await trainCam(items, prevVer(), m => { note.textContent = m; });
+        if (r.tooFew) note.textContent = `Need at least 4 usable marked videos (have ${r.n}). Mark more, from different videos and layouts.`;
+        else note.textContent = `Version ${r.ver}: found the right box in ${r.learned} of ${r.total} videos (${r.held ? 'tested on videos it had not seen' : 'tested on its own training data, so optimistic'}); the built-in rule got ${r.base} of ${r.total}.${r.use ? ' Ready to publish.' : ' Not better than the built-in rule, so it will not be used if published.'}${r.skipped ? ` ${r.skipped} skipped (box not near a corner).` : ''}`; }
+      else if (t === 'face'){ const items = [], vs = LIST.filter(x => !isC(x) && x.lab && x.lab.face); let n = 0, tot = vs.reduce((s, x) => s + Object.keys(x.lab.face).length, 0);
+        for (const x of vs) for (const k of Object.keys(x.lab.face)){ note.textContent = `Loading marked frame ${++n} of ${tot}…`; const bm = await img(x, +k), cv = document.createElement('canvas'); cv.width = 320; cv.height = 180; cv.getContext('2d').drawImage(bm, 0, 0, 320, 180); items.push({F: faceFeat(cv), cv, box: x.lab.face[k], vid: x.id}); }
+        r = await trainFace(items, prevVer(), m => { note.textContent = m; });
+        if (r.tooFew) note.textContent = `Need at least 12 marked faces from 4 or more videos (have ${r.n}). Keep marking, with different people and scenes.`;
+        else note.textContent = `Version ${r.ver}: on frames from videos it had not seen it put the face centre within 10% in ${r.learned}% of frames; ${r.detector ? `the app's face detector managed ${r.base}%` : `just using the frame centre managed ${r.base}% (the app's detector could not be loaded here, so no fair comparison)`}.${r.mode === 'primary' ? ' It beat the detector, so it will be used first.' : r.mode === 'fallback' ? ' It will only be used when the detector finds no face.' : ' Not good enough yet, so it will not be used if published.'}`; }
+      else { const items = LIST.filter(x => DONE.clip(x)).map(x => ({vec: x.vec, ovr: x.lab.ovr, end: x.lab.end, grp: x.grp || x.id}));
+        r = await trainClip(items, prevVer(), m => { note.textContent = m; });
+        if (r.tooFew) note.textContent = `Need at least 12 rated clips (have ${r.n}). Rate more, including some bad ones.`;
+        else note.textContent = `Version ${r.ver}: agreement with your ratings (rank correlation, 1 is perfect) ${r.learned} vs ${r.base} for the built-in score (${r.held ? 'tested on videos it had not seen' : 'tested on its own training data, so optimistic'}). Quality ${r.so} vs ${r.bo}, ending ${r.se} vs ${r.be}. Typical miss: ${r.maeO} points on quality, ${r.maeE} on ending.${r.use ? ' Ready to publish.' : ' Not clearly better than the built-in score, so it will not be used if published.'}`; }
+      if (!r.tooFew){ trained[t] = r; $('admpub').disabled = false; } }catch(err){ note.textContent = 'Training failed: ' + (err.message || err); } btn.disabled = false; }
+  const open = i => { if (i < 0 || !LIST[i]) return; if (TAB === 'clip') openRate(i); else openLab(i); };
+  // ---- box labeller (webcam: once per video; face: every frame) ----
   const apply = () => { const r = LAB.rect; if (r) Object.assign($('labr').style, {left: r.x*100 + '%', top: r.y*100 + '%', width: r.w*100 + '%', height: r.h*100 + '%'}); };
-  async function openLab(i){ if (i < 0 || !LIST[i]) return; LAB.i = i; const x = LIST[i]; lab.hidden = false; $('labpos').textContent = `${i + 1} of ${LIST.length}`; $('labwrap').classList.remove('none');
-    const r = await call('/api/admin/img/' + x.id); const bm = await createImageBitmap(await r.blob()); const cv = $('labc'); cv.width = bm.width; cv.height = bm.height; cv.getContext('2d').drawImage(bm, 0, 0);
-    const c = (x.label && x.label.cam) || x.auto; LAB.rect = c ? {x: c.x, y: c.y, w: c.w, h: c.h} : {x: .03, y: .66, w: .26, h: .26}; apply(); $('labhint').textContent = x.auto && !x.label ? 'Started from the app\'s guess. Adjust it to the webcam, or choose No webcam.' : 'Drag the green box over the webcam, pull the corner to resize.'; }
-  const next = () => { const j = LIST.findIndex((x, k) => k > LAB.i && !x.label); const j2 = j >= 0 ? j : LIST.findIndex(x => !x.label); if (j2 >= 0) openLab(j2); else { lab.hidden = true; render(); } };
-  async function mark(cam){ const x = LIST[LAB.i]; if (!x) return; const r = await call('/api/admin/label', {method: 'POST', body: JSON.stringify({id: x.id, cam})}); if (r.ok){ x.label = {cam, ts: Date.now()}; next(); } }
-  $('labyes').onclick = () => { const r = LAB.rect; mark({x: +r.x.toFixed(4), y: +r.y.toFixed(4), w: +r.w.toFixed(4), h: +r.h.toFixed(4)}); }; $('labno').onclick = () => mark(null); $('labskip').onclick = next;
-  $('labdel').onclick = async () => { const x = LIST[LAB.i]; if (!x || !confirm('Delete this frame from the server?')) return; await call('/api/admin/item/' + x.id, {method: 'DELETE'}); LIST.splice(LAB.i, 1); LAB.i--; next(); };
+  async function showFrame(x, k){ LAB.k = k; const bm = await img(x, k), cv = $('labc'); cv.width = bm.width; cv.height = bm.height; cv.getContext('2d').drawImage(bm, 0, 0); document.querySelectorAll('#labstrip img').forEach((im, j) => im.classList.toggle('on', j === k)); }
+  async function openLab(i, k0){ const x = LIST[i]; if (!x) return; LAB.i = i; lab.hidden = false; const face = TAB === 'face', L = x.lab || {}; $('labwrap').classList.remove('none');
+    $('labpos').textContent = `${i + 1} of ${LIST.length}`; $('labyes').textContent = face ? 'Face here' : 'Webcam here'; $('labno').textContent = face ? 'No face in this frame' : 'No webcam';
+    let k = k0 != null ? k0 : 0; if (face && k0 == null){ const m = Array.from({length: x.nf || 1}, (_, j) => j).find(j => !(L.face && j in L.face)); k = m != null ? m : 0; }
+    const st = $('labstrip'); st.innerHTML = ''; for (let j = 0; j < (x.nf || 1); j++){ const im = document.createElement('img'); im.alt = ''; if (face && L.face && j in L.face) im.dataset.done = '1'; call('/api/admin/img/' + x.id + '?k=' + j).then(rr => rr.blob()).then(bb => { im.src = URL.createObjectURL(bb); urls.push(im.src); }); im.onclick = () => { showFrame(x, j); if (face) setRect(x, j); }; st.appendChild(im); }
+    await showFrame(x, k); setRect(x, k);
+    $('labhint').textContent = face ? 'Drag the box over the main person\'s face. Mark every frame; the thumbnails above show which are done.' : (x.auto && L.cam === undefined ? 'Started from the app\'s guess. Adjust it to the webcam, or choose No webcam.' : 'Drag the green box over the webcam, pull the corner to resize.'); }
+  function setRect(x, k){ const L = x.lab || {}; const c = TAB === 'face' ? ((L.face && L.face[k]) || {x: .36, y: .12, w: .26, h: .42}) : (L.cam || x.auto || {x: .03, y: .66, w: .26, h: .26}); LAB.rect = {x: c.x, y: c.y, w: c.w, h: c.h}; apply(); }
+  function nextFrameOrItem(){ const x = LIST[LAB.i]; if (TAB === 'face'){ const j = Array.from({length: x.nf || 1}, (_, q) => q).find(q => q > LAB.k && !(x.lab.face && q in x.lab.face)) ?? Array.from({length: x.nf || 1}, (_, q) => q).find(q => !(x.lab.face && q in x.lab.face)); if (j != null){ showFrame(x, j); setRect(x, j); document.querySelectorAll('#labstrip img').forEach((im, q) => { if (x.lab.face && q in x.lab.face) im.dataset.done = '1'; }); return; } }
+    const n = nextPending(LAB.i); if (n >= 0) openLab(n); else { lab.hidden = true; render(); } }
+  async function mark(box){ const x = LIST[LAB.i]; if (!x) return; const set = TAB === 'face' ? {face: {[LAB.k]: box}} : {cam: box}; const r = await call('/api/admin/label', {method: 'POST', body: JSON.stringify({id: x.id, set})});
+    if (!r.ok){ $('labhint').textContent = 'Could not save. Try again.'; return; } x.lab = x.lab || {}; if (TAB === 'face'){ x.lab.face = x.lab.face || {}; x.lab.face[LAB.k] = box; } else x.lab.cam = box; nextFrameOrItem(); }
+  const rect4 = () => { const r = LAB.rect; return {x: +r.x.toFixed(4), y: +r.y.toFixed(4), w: +r.w.toFixed(4), h: +r.h.toFixed(4)}; };
+  $('labyes').onclick = () => mark(rect4()); $('labno').onclick = () => mark(null); $('labskip').onclick = () => { const x = LIST[LAB.i]; if (TAB === 'face' && x && LAB.k + 1 < (x.nf || 1)){ showFrame(x, LAB.k + 1); setRect(x, LAB.k + 1); } else { const n = nextPending(LAB.i); if (n >= 0) openLab(n); else { lab.hidden = true; render(); } } };
+  $('labdel').onclick = async () => { const x = LIST[LAB.i]; if (!x || !confirm('Delete this video from the server?')) return; await call('/api/admin/item/' + x.id, {method: 'DELETE'}); LIST.splice(LAB.i, 1); LAB.i--; const n = nextPending(LAB.i); if (n >= 0) openLab(n); else { lab.hidden = true; render(); } };
   $('labx').onclick = () => { lab.hidden = true; render(); }; lab.addEventListener('pointerdown', e => { if (e.target === lab){ lab.hidden = true; render(); } });
   { let d = null; const wrap = $('labwrap'), box = $('labr'), hd = $('labh');
     const begin = (m, e, el) => { e.preventDefault(); e.stopPropagation(); d = {m, sx: e.clientX, sy: e.clientY, r: {...LAB.rect}}; try{ el.setPointerCapture(e.pointerId); }catch{} };
     const move = e => { if (!d) return; const dx = (e.clientX - d.sx)/wrap.clientWidth, dy = (e.clientY - d.sy)/wrap.clientHeight, r = LAB.rect;
-      if (d.m === 'move'){ r.x = clamp(d.r.x + dx, 0, 1 - r.w); r.y = clamp(d.r.y + dy, 0, 1 - r.h); } else { r.w = clamp(d.r.w + dx, .04, 1 - r.x); r.h = clamp(d.r.h + dy, .04, 1 - r.y); } apply(); };
+      if (d.m === 'move'){ r.x = clamp(d.r.x + dx, 0, 1 - r.w); r.y = clamp(d.r.y + dy, 0, 1 - r.h); } else { r.w = clamp(d.r.w + dx, .03, 1 - r.x); r.h = clamp(d.r.h + dy, .03, 1 - r.y); } apply(); };
     const end = () => { d = null; };
     box.addEventListener('pointerdown', e => { if (e.target !== hd) begin('move', e, box); }); hd.addEventListener('pointerdown', e => begin('size', e, hd));
     for (const el of [box, hd]){ el.addEventListener('pointermove', move); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); } }
-  addEventListener('keydown', e => { if (e.key === 'Escape'){ if (!lab.hidden){ lab.hidden = true; render(); } else if (!adm.hidden) close(); } });
+  // ---- clip rating ----
+  async function openRate(i){ const x = LIST[i]; if (!x) return; RT.i = i; rate.hidden = false; const L = x.lab || {}; $('ratpos').textContent = `${i + 1} of ${LIST.length}`;
+    $('ratf').innerHTML = ''; for (let k = 0; k < (x.nf || 1); k++){ const im = document.createElement('img'); im.alt = ''; call('/api/admin/img/' + x.id + '?k=' + k).then(rr => rr.blob()).then(bb => { im.src = URL.createObjectURL(bb); urls.push(im.src); }); $('ratf').appendChild(im); }
+    $('ratft').textContent = x.ft ? '“' + x.ft + '”' : '(no text: this clip has no transcript)'; $('ratlt').textContent = x.lt ? '“' + x.lt + '”' : '';
+    $('ratmeta').textContent = `${Math.round((x.dur || 0)/1000)} s · app score ${x.score}/100 · ends on ${x.endKind === 'sentence' ? 'a full sentence' : x.endKind === 'pause' ? 'a pause' : 'mid-sentence'}${x.picked ? '' : ' · not one of the top picks'}`;
+    $('ratovr').value = L.ovr || 5; $('ratend').value = L.end || 5; $('ratovrv').textContent = $('ratovr').value; $('ratendv').textContent = $('ratend').value; }
+  $('ratovr').oninput = () => { $('ratovrv').textContent = $('ratovr').value; }; $('ratend').oninput = () => { $('ratendv').textContent = $('ratend').value; };
+  const rateNext = () => { const n = nextPending(RT.i); if (n >= 0) openRate(n); else { rate.hidden = true; render(); } };
+  $('ratsave').onclick = async () => { const x = LIST[RT.i]; if (!x) return; const set = {ovr: +$('ratovr').value, end: +$('ratend').value}; const r = await call('/api/admin/label', {method: 'POST', body: JSON.stringify({id: x.id, set})}); if (r.ok){ x.lab = {...(x.lab || {}), ...set}; rateNext(); } };
+  $('ratskip').onclick = rateNext; $('ratdel').onclick = async () => { const x = LIST[RT.i]; if (!x || !confirm('Delete this clip from the server?')) return; await call('/api/admin/item/' + x.id, {method: 'DELETE'}); LIST.splice(RT.i, 1); RT.i--; rateNext(); };
+  $('ratx').onclick = () => { rate.hidden = true; render(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape'){ if (!rate.hidden){ rate.hidden = true; render(); } else if (!lab.hidden){ lab.hidden = true; render(); } else if (!adm.hidden) close(); } });
 })();
 /* ================= announcement, menu drawer, footer, info sheets ================= */
 (() => {
   const INFO = {
-    new: ['What\'s new in Cliptic Beta', `<h5>Beta 22</h5><ul><li>Terms of Service and privacy updated: optional frame sharing to train the webcam finder (can be turned off)</li><li>Admin sign-in and Train screen moved to the server</li></ul><h5>Beta 20</h5><ul><li>Contribute: mark the webcam in clips; a small on-device webcam finder learns from your examples</li><li>Admin view of data stored on this device</li><li>Options sheet rows no longer cut off</li></ul><h5>Beta 19</h5><ul><li>Background music with a volume slider</li><li>Clip speed from 0.8x to 1.5x</li><li>Safe-zone guides in the preview</li></ul><h5>Beta 17</h5><ul><li>Credits chip showing unlimited during the beta</li><li>Scroll animations on the landing page</li></ul><h5>Beta 16</h5><ul><li>Clips as vertical poster cards</li><li>Look filters, brightness, contrast and colour</li><li>Text on video</li></ul><h5>Beta 15</h5><ul><li>Post template and profile badge</li><li>Demo sign-in screen</li></ul><h5>Beta 14</h5><ul><li>Follow-face framing, caption fonts, zoom hook</li><li>Voice enhance and sound effects</li><li>On-device analysis card and desktop layout</li></ul><p>Cliptic is beta software. Things can change or break.</p>`],
-    priv: ['Privacy and data', `<p>Your videos are processed in your browser and the video files are not uploaded.</p><h5>What can be sent</h5><ul><li>If sharing is on (Settings): one small still frame (480 px) from the start of a video, a simple edge map, the video size and length. Used to train the webcam finder. Not linked to you.</li></ul><h5>What gets downloaded</h5><ul><li>Speech and face-detection models, from public CDNs, the first time you use them</li><li>The shared webcam-finder model, from the Cliptic server</li><li>Caption fonts, from Google Fonts</li></ul><h5>What is stored on your device</h5><ul><li>Your projects and saved clips (browser storage)</li><li>Your profile, settings and usage counts</li></ul><p>There is no real account. The sign-in screen is a demo and sends nothing anywhere.</p>`],
-    terms: ['Terms of Service', `<p>These are the plain-language terms for the Cliptic beta.</p><h5>Using Cliptic</h5><p>Cliptic helps you cut clips from your own videos. Only add videos you own or have the right to use, and avoid videos showing people who have not agreed to appear.</p><h5>Training use of frames</h5><p>If frame sharing is on, Cliptic may send one small still frame (480 px), a simple edge map, the video size and its length from the start of a video you add. Our team may view these frames, mark where the webcam is, and use them to train and improve the webcam finder that is then shared with all users. The whole video, audio, file names and anything that identifies you are not sent. You can turn sharing off at any time in Settings. Because frames are anonymous, a frame that was already sent cannot be matched to you and removed.</p><h5>Beta and changes</h5><p>Cliptic is beta software provided as is, without warranties. Features, limits and these terms may change. If they change in a way that affects your data, you will be asked again.</p>`],
+    new: ['What\'s new in Cliptic Beta', `<h5>Beta 24</h5><ul><li>Train now also teaches face / speaker framing and clip and ending quality (1 to 10 ratings), with model history and rollback</li></ul><h5>Beta 23</h5><ul><li>Smarter webcam learning: several frames and edge maps per video, flip training and automatic choice of the best method</li></ul><h5>Beta 22</h5><ul><li>Terms of Service and privacy updated: optional frame sharing to train the webcam finder (can be turned off)</li><li>Admin sign-in and Train screen moved to the server</li></ul><h5>Beta 20</h5><ul><li>Contribute: mark the webcam in clips; a small on-device webcam finder learns from your examples</li><li>Admin view of data stored on this device</li><li>Options sheet rows no longer cut off</li></ul><h5>Beta 19</h5><ul><li>Background music with a volume slider</li><li>Clip speed from 0.8x to 1.5x</li><li>Safe-zone guides in the preview</li></ul><h5>Beta 17</h5><ul><li>Credits chip showing unlimited during the beta</li><li>Scroll animations on the landing page</li></ul><h5>Beta 16</h5><ul><li>Clips as vertical poster cards</li><li>Look filters, brightness, contrast and colour</li><li>Text on video</li></ul><h5>Beta 15</h5><ul><li>Post template and profile badge</li><li>Demo sign-in screen</li></ul><h5>Beta 14</h5><ul><li>Follow-face framing, caption fonts, zoom hook</li><li>Voice enhance and sound effects</li><li>On-device analysis card and desktop layout</li></ul><p>Cliptic is beta software. Things can change or break.</p>`],
+    priv: ['Privacy and data', `<p>Your videos are processed in your browser and the video files are not uploaded.</p><h5>What can be sent</h5><ul><li>If sharing is on (Settings): up to 6 small still frames (about 480 px) from a video, a few simple edge maps, 3 small frames and the opening and closing sentence (as text) of a few suggested clips with their scores, the video size and length. Used to train the webcam finder. Not linked to you.</li></ul><h5>What gets downloaded</h5><ul><li>Speech and face-detection models, from public CDNs, the first time you use them</li><li>The shared webcam-finder model, from the Cliptic server</li><li>Caption fonts, from Google Fonts</li></ul><h5>What is stored on your device</h5><ul><li>Your projects and saved clips (browser storage)</li><li>Your profile, settings and usage counts</li></ul><p>There is no real account. The sign-in screen is a demo and sends nothing anywhere.</p>`],
+    terms: ['Terms of Service', `<p>These are the plain-language terms for the Cliptic beta.</p><h5>Using Cliptic</h5><p>Cliptic helps you cut clips from your own videos. Only add videos you own or have the right to use, and avoid videos showing people who have not agreed to appear.</p><h5>Training use of frames</h5><p>If frame sharing is on, Cliptic may send up to 6 small still frames (about 480 px), a few simple edge maps, 3 small frames and the opening and closing sentence (as text) of a few suggested clips with their scores, the video size and its length from a video you add. Spoken words can be personal: turn sharing off in Settings if you do not want any of this sent. Our team may view these frames, mark where the webcam is, and use them to train and improve the webcam finder that is then shared with all users. The whole video, audio, file names and anything that identifies you are not sent. You can turn sharing off at any time in Settings. Because frames are anonymous, a frame that was already sent cannot be matched to you and removed.</p><h5>Beta and changes</h5><p>Cliptic is beta software provided as is, without warranties. Features, limits and these terms may change. If they change in a way that affects your data, you will be asked again.</p>`],
     own: ['Your content', `<p>Use videos you own or have the right to use. Using video you do not own can break copyright law. By continuing you confirm the video is your own original content.</p>`],
     yt: ['YouTube links', `<p>YouTube links are not supported. YouTube does not allow downloading through third-party tools, and a web page cannot do it anyway.</p><p>For your own videos, download them from YouTube Studio and upload the file, or paste a direct link to an MP4 or WebM file that you are allowed to use.</p>`]
   };
@@ -2728,10 +2875,10 @@ async function shareFrame(PD, r, ld){
     else if (k === 'admin') window.openAdmin && window.openAdmin(); else openInfo(k); };
   const openInfoMsg = () => { $('infot').textContent = 'Install the app'; $('infob').innerHTML = '<p>In Chrome on Android, open the browser menu and choose Install app or Add to Home screen. If the option is missing, the browser has not offered installation for this page yet.</p>'; info.hidden = false; };
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
-  const ann = $('ann'); try{ if (localStorage.getItem('cliptic.ann') === 'beta-22') ann.classList.add('gone'); }catch{}
+  const ann = $('ann'); try{ if (localStorage.getItem('cliptic.ann') === 'beta-24') ann.classList.add('gone'); }catch{}
   ann.addEventListener('click', e => { if (e.target.closest('#annx')) return; openInfo('new'); });
   ann.addEventListener('keydown', e => { if (e.key === 'Enter') openInfo('new'); });
-  $('annx').onclick = e => { e.stopPropagation(); ann.classList.add('gone'); try{ localStorage.setItem('cliptic.ann', 'beta-22'); }catch{} };
+  $('annx').onclick = e => { e.stopPropagation(); ann.classList.add('gone'); try{ localStorage.setItem('cliptic.ann', 'beta-24'); }catch{} };
   $('ftgo').onclick = () => { scrollTo({top: 0, behavior: 'smooth'}); setTimeout(() => $('pick').click(), 350); };
 })();
 /* ================= demo sign-in (local only, no real account) ================= */
