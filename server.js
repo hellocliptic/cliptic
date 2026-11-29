@@ -68,15 +68,16 @@ http.createServer(async (req, res) => {
     if (p === '/api/model' && req.method === 'GET') { try { return send(res, 200, await curModel('cam')); } catch { return send(res, 200, {}); } }
     if (p === '/api/models' && req.method === 'GET') { try { return send(res, 200, { cam: await curModel('cam'), face: await curModel('face'), clip: await curModel('clip') }); } catch { return send(res, 200, {}); } }
     if (p === '/api/contrib' && req.method === 'POST') {
-      if (limited('c' + ip(req), 40, 3600e3)) return send(res, 429, { error: 'slow down' });
+      if (limited('c' + ip(req), 200, 3600e3)) return send(res, 429, { error: 'slow down' });
       const b = JSON.parse((await readBody(req, 1.2e6)).toString());
       if (b.tos !== '1') return send(res, 400, { error: 'terms not accepted' });
       if (b.kind === 'clip') {
-        const jb = (Array.isArray(b.jpegs) ? b.jpegs.slice(0, 10) : []).map(x => Buffer.from(String(x), 'base64')), vec = Array.isArray(b.vec) ? b.vec.map(Number) : [];
-        if (!jb.length || jb.some(x => x.length < 500 || x.length > 120e3 || x[0] !== 0xFF || x[1] !== 0xD8) || vec.length !== 15 || vec.some(x => !Number.isFinite(x))) return send(res, 400, { error: 'bad data' });
+        const jb = (Array.isArray(b.jpegs) ? b.jpegs.slice(0, 10) : []).map(x => Buffer.from(String(x), 'base64')), vec = Array.isArray(b.vec) ? b.vec.map(Number) : [], cdw = num(b.dw, 64, 1000), cdh = num(b.dh, 64, 1000), cdb = (Array.isArray(b.ds) ? b.ds.slice(0, 3) : []).map(x => Buffer.from(String(x), 'base64'));
+        if (cdb.length && (!cdw || !cdh || cdb.some(x => x.length !== Math.ceil(cdw * cdh / 8)))) return send(res, 400, { error: 'bad data' });
+        if (!jb.length || jb.some(x => x.length < 500 || x.length > 200e3 || x[0] !== 0xFF || x[1] !== 0xD8) || vec.length !== 15 || vec.some(x => !Number.isFinite(x))) return send(res, 400, { error: 'bad data' });
         const id = crypto.randomBytes(8).toString('hex'), t = x => String(x || '').slice(0, 160);
-        const meta = { id, kind: 'c', ts: Date.now(), vw: num(b.vw, 1, 20000), vh: num(b.vh, 1, 20000), dur: num(b.dur, 0, 1e6), nf: jb.length, nd: 0, vec, ft: t(b.ft), lt: t(b.lt), endKind: ['sentence', 'pause', 'open'].includes(b.endKind) ? b.endKind : 'open', score: num(b.score, 0, 100), picked: !!b.picked, lab: null };
-        await store.put(meta, Buffer.from(JSON.stringify({ jpegs: jb.map(x => x.toString('base64')), ds: [] }))); return send(res, 200, { ok: true });
+        const meta = { id, kind: 'c', ts: Date.now(), vw: num(b.vw, 1, 20000), vh: num(b.vh, 1, 20000), dur: num(b.dur, 0, 1e6), nf: jb.length, nd: cdb.length, dw: cdb.length ? cdw : 0, dh: cdb.length ? cdh : 0, vec, ft: t(b.ft), lt: t(b.lt), endKind: ['sentence', 'pause', 'open'].includes(b.endKind) ? b.endKind : 'open', score: num(b.score, 0, 100), picked: !!b.picked, lab: null };
+        await store.put(meta, Buffer.from(JSON.stringify({ jpegs: jb.map(x => x.toString('base64')), ds: cdb.map(x => x.toString('base64')) }))); return send(res, 200, { ok: true });
       }
       const dw = num(b.dw, 64, 1000), dh = num(b.dh, 64, 1000), js = Array.isArray(b.jpegs) ? b.jpegs.slice(0, 10) : [], dsx = Array.isArray(b.ds) ? b.ds.slice(0, 5) : [];
       const jb = js.map(x => Buffer.from(String(x), 'base64')), db = dsx.map(x => Buffer.from(String(x), 'base64'));
