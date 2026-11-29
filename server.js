@@ -76,7 +76,7 @@ http.createServer(async (req, res) => {
         if (cdb.length && (!cdw || !cdh || cdb.some(x => x.length !== Math.ceil(cdw * cdh / 8)))) return send(res, 400, { error: 'bad data' });
         if (!jb.length || jb.some(x => x.length < 500 || x.length > 200e3 || x[0] !== 0xFF || x[1] !== 0xD8) || vec.length !== 15 || vec.some(x => !Number.isFinite(x))) return send(res, 400, { error: 'bad data' });
         const id = crypto.randomBytes(8).toString('hex'), t = x => String(x || '').slice(0, 160);
-        const meta = { id, kind: 'c', ts: Date.now(), vw: num(b.vw, 1, 20000), vh: num(b.vh, 1, 20000), dur: num(b.dur, 0, 1e6), nf: jb.length, nd: cdb.length, dw: cdb.length ? cdw : 0, dh: cdb.length ? cdh : 0, vec, ft: t(b.ft), lt: t(b.lt), endKind: ['sentence', 'pause', 'open'].includes(b.endKind) ? b.endKind : 'open', score: num(b.score, 0, 100), picked: !!b.picked, lab: null };
+        const meta = { id, kind: 'c', ts: Date.now(), vw: num(b.vw, 1, 20000), vh: num(b.vh, 1, 20000), dur: num(b.dur, 0, 1e6), nf: jb.length, nd: cdb.length, dw: cdb.length ? cdw : 0, dh: cdb.length ? cdh : 0, vec, ft: t(b.ft), lt: t(b.lt), endKind: ['sentence', 'pause', 'open'].includes(b.endKind) ? b.endKind : 'open', score: num(b.score, 0, 100), picked: !!b.picked, grp: String(b.grp || '').replace(/[^a-z0-9]/gi, '').slice(0, 16), lab: null };
         await store.put(meta, Buffer.from(JSON.stringify({ jpegs: jb.map(x => x.toString('base64')), ds: cdb.map(x => x.toString('base64')) }))); return send(res, 200, { ok: true });
       }
       const dw = num(b.dw, 64, 1000), dh = num(b.dh, 64, 1000), js = Array.isArray(b.jpegs) ? b.jpegs.slice(0, 10) : [], dsx = Array.isArray(b.ds) ? b.ds.slice(0, 5) : [];
@@ -100,7 +100,8 @@ http.createServer(async (req, res) => {
       let m;
       if ((m = p.match(/^\/api\/admin\/(img|d)\/([a-z0-9]+)$/)) && idOk(m[2])) { const pk = await pack(m[2]); const k = Math.max(0, Math.min(9, +u.searchParams.get('k') || 0)), bl = pk && (m[1] === 'img' ? pk.jpegs[k] : pk.ds[k]); return bl ? send(res, 200, bl, m[1] === 'img' ? 'image/jpeg' : 'application/octet-stream') : send(res, 404, { error: 'missing' }); }
       if (p === '/api/admin/label' && req.method === 'POST') { const b = JSON.parse((await readBody(req, 8e3)).toString()); const it = norm(idOk(b.id) && await store.get(b.id)); if (!it) return send(res, 404, { error: 'missing' });
-        const L = it.lab || {}, S = b.set || {}; 
+        const L = it.lab || {}, S = b.set || {}; if (Array.isArray(b.unset)) for (const k of b.unset) if (['cam', 'face', 'ovr', 'end'].includes(k)) delete L[k];
+        
         if ('cam' in S) { if (S.cam === null) L.cam = null; else { const q = rectOk(S.cam); if (!q) return send(res, 400, { error: 'bad box' }); L.cam = q; } }
         if (S.face && typeof S.face === 'object') { L.face = L.face || {}; for (const k of Object.keys(S.face)) { if (!/^[0-9]$/.test(k)) continue; if (S.face[k] === null) L.face[k] = null; else { const q = rectOk(S.face[k]); if (!q) return send(res, 400, { error: 'bad box' }); L.face[k] = q; } } }
         for (const k of ['ovr', 'end']) if (k in S) { const v = Math.round(+S[k]); if (!(v >= 1 && v <= 10)) return send(res, 400, { error: 'bad rating' }); L[k] = v; }
