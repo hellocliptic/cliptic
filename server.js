@@ -35,8 +35,8 @@ const store = SB ? {
   async getModel() { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'model.json'), 'utf8')); } catch { return {}; } },
   async setModel(v) { fs.writeFileSync(path.join(DATA, 'model.json'), JSON.stringify(v)); },
 };
-const PUB = path.join(__dirname, 'public'), MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css', '.jpg': 'image/jpeg' };
-function serveStatic(req, res, p) { let f = path.normalize(path.join(PUB, p === '/' ? 'index.html' : decodeURIComponent(p))); if (!f.startsWith(PUB + path.sep)) return false; try { const b = fs.readFileSync(f); res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': /sw\.js$|\.html$/.test(f) ? 'no-cache' : 'public, max-age=3600' }); res.end(b); return true; } catch { return false; } }
+const PUB = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public') : __dirname, PRIV = /(^|[\\/])(server\.js|package(-lock)?\.json|README\.md|render\.yaml|\.[^\\/]*|node_modules|data)([\\/]|$)/i, MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css', '.jpg': 'image/jpeg' };
+function serveStatic(req, res, p) { let f = path.normalize(path.join(PUB, p === '/' ? 'index.html' : decodeURIComponent(p))); if (!f.startsWith(PUB + path.sep) || PRIV.test(path.relative(PUB, f))) return false; try { const b = fs.readFileSync(f); res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': /sw\.js$|\.html$/.test(f) ? 'no-cache' : 'public, max-age=3600' }); res.end(b); return true; } catch { return false; } }
 const sha = s => crypto.createHash('sha256').update(s).digest();
 const eq = (a, b) => crypto.timingSafeEqual(sha(a), sha(b));
 const hits = new Map(); // simple in-memory rate limit
