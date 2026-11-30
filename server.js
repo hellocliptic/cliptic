@@ -37,7 +37,7 @@ const store = SB ? {
   async getModel(t) { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'model-' + t + '.json'), 'utf8')); } catch { return {}; } },
   async setModel(t, v) { fs.writeFileSync(path.join(DATA, 'model-' + t + '.json'), JSON.stringify(v)); },
 };
-const TASKS = { cam: m => Array.isArray(m.w) && m.w.length === 21 && m.w.every(Number.isFinite), face: m => Array.isArray(m.w) && m.w.length === 12 && m.w.every(Number.isFinite), clip: m => ['wo', 'we'].every(k => Array.isArray(m[k]) && m[k].length === 16 && m[k].every(Number.isFinite)) };
+const TASKS = { cam: m => Array.isArray(m.w) && m.w.length === 21 && m.w.every(Number.isFinite), face: m => Array.isArray(m.w) && m.w.length === 12 && m.w.every(Number.isFinite), char: m => Array.isArray(m.w) && m.w.length === 12 && m.w.every(Number.isFinite), clip: m => ['wo', 'we'].every(k => Array.isArray(m[k]) && m[k].length === 16 && m[k].every(Number.isFinite)) };
 const curModel = async t => { const d = await store.getModel(t); return d && d.cur ? d.cur : {}; };
 const norm = m => { if (!m) return m; if (m.label && !m.lab) m.lab = { cam: m.label.cam || null, ts: m.label.ts }; if (!m.kind) m.kind = 'v'; if (m.kind === 'v') { if (!m.nf) m.nf = 1; if (!m.nd) m.nd = 1; } return m; };
 const PK = new Map();
@@ -66,7 +66,7 @@ http.createServer(async (req, res) => {
     if (p === '/health') return send(res, 200, { ok: true, storage: SB ? 'github' : 'local-temporary' });
     if (!p.startsWith('/api/') && req.method === 'GET' && serveStatic(req, res, p)) return;
     if (p === '/api/model' && req.method === 'GET') { try { return send(res, 200, await curModel('cam')); } catch { return send(res, 200, {}); } }
-    if (p === '/api/models' && req.method === 'GET') { try { return send(res, 200, { cam: await curModel('cam'), face: await curModel('face'), clip: await curModel('clip') }); } catch { return send(res, 200, {}); } }
+    if (p === '/api/models' && req.method === 'GET') { try { return send(res, 200, { cam: await curModel('cam'), face: await curModel('face'), char: await curModel('char'), clip: await curModel('clip') }); } catch { return send(res, 200, {}); } }
     if (p === '/api/contrib' && req.method === 'POST') {
       if (limited('c' + ip(req), 200, 3600e3)) return send(res, 429, { error: 'slow down' });
       const b = JSON.parse((await readBody(req, 1.2e6)).toString());
@@ -100,10 +100,10 @@ http.createServer(async (req, res) => {
       let m;
       if ((m = p.match(/^\/api\/admin\/(img|d)\/([a-z0-9]+)$/)) && idOk(m[2])) { const pk = await pack(m[2]); const k = Math.max(0, Math.min(9, +u.searchParams.get('k') || 0)), bl = pk && (m[1] === 'img' ? pk.jpegs[k] : pk.ds[k]); return bl ? send(res, 200, bl, m[1] === 'img' ? 'image/jpeg' : 'application/octet-stream') : send(res, 404, { error: 'missing' }); }
       if (p === '/api/admin/label' && req.method === 'POST') { const b = JSON.parse((await readBody(req, 8e3)).toString()); const it = norm(idOk(b.id) && await store.get(b.id)); if (!it) return send(res, 404, { error: 'missing' });
-        const L = it.lab || {}, S = b.set || {}; if (Array.isArray(b.unset)) for (const k of b.unset) if (['cam', 'face', 'ovr', 'end'].includes(k)) delete L[k];
+        const L = it.lab || {}, S = b.set || {}; if (Array.isArray(b.unset)) for (const k of b.unset) if (['cam', 'face', 'char', 'ovr', 'end'].includes(k)) delete L[k];
         
         if ('cam' in S) { if (S.cam === null) L.cam = null; else { const q = rectOk(S.cam); if (!q) return send(res, 400, { error: 'bad box' }); L.cam = q; } }
-        if (S.face && typeof S.face === 'object') { L.face = L.face || {}; for (const k of Object.keys(S.face)) { if (!/^[0-9]$/.test(k)) continue; if (S.face[k] === null) L.face[k] = null; else { const q = rectOk(S.face[k]); if (!q) return send(res, 400, { error: 'bad box' }); L.face[k] = q; } } }
+        for (const FKEY of ['face', 'char']) if (S[FKEY] && typeof S[FKEY] === 'object') { L[FKEY] = L[FKEY] || {}; for (const k of Object.keys(S[FKEY])) { if (!/^[0-9]$/.test(k)) continue; if (S[FKEY][k] === null) L[FKEY][k] = null; else { const q = rectOk(S[FKEY][k]); if (!q) return send(res, 400, { error: 'bad box' }); L[FKEY][k] = q; } } }
         for (const k of ['ovr', 'end']) if (k in S) { const v = Math.round(+S[k]); if (!(v >= 1 && v <= 10)) return send(res, 400, { error: 'bad rating' }); L[k] = v; }
         L.ts = Date.now(); it.lab = L; await store.setMeta(it); return send(res, 200, { ok: true }); }
       if ((m = p.match(/^\/api\/admin\/item\/([a-z0-9]+)$/)) && req.method === 'DELETE' && idOk(m[1])) { await store.del(m[1]); return send(res, 200, { ok: true }); }
