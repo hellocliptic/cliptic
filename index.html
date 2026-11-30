@@ -2713,7 +2713,7 @@ function shareLog(msg){ if (msg) try{ localStorage.setItem('cliptic.sharelog', n
 setTimeout(() => shareLog('') || 0, 0);
 async function shareClips(P){
   const base = API(); if (!base || !P || P.sharedC || P.whole || !sharing() || typeof JF === 'undefined' || !JF) return; P.sharedC = true; if (!P.grp) P.grp = Math.random().toString(36).slice(2, 10);
-  const list = [...(P.clips || []).slice(0, 3).map(c => [c, 1]), ...(P.extra || []).map(c => [c, 0])].filter(([c]) => c.vec && c.vec.length === 15); if (!list.length) return;
+  const list = [...(P.clips || []).slice(0, 12).map(c => [c, 1]), ...(P.extra || []).map(c => [c, 0])].filter(([c]) => c.vec && c.vec.length === 15); if (!list.length) return;
   const url = URL.createObjectURL(JF), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url; let ok = 0, why = '';
   try{ await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error('video could not be opened')); setTimeout(() => rej(new Error('video took too long to open')), 20000); }); const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) throw new Error('no video size');
     const W = 320, H = Math.max(90, Math.round(W*vh/vw)), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', {willReadFrequently: true});
