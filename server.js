@@ -96,14 +96,16 @@ http.createServer(async (req, res) => {
     }
     if (p.startsWith('/api/admin/')) {
       if (!admin(req)) return send(res, 401, { error: 'unauthorized' });
+      if (p === '/api/admin/wipe' && req.method === 'POST') { const b = JSON.parse((await readBody(req, 2e3)).toString()); if (b.confirm !== 'DELETE ALL') return send(res, 400, { error: 'not confirmed' }); const all = await store.list(); let n = 0; for (const i of all) { try { await store.del(i.id); n++; } catch {} } PK.clear(); return send(res, 200, { ok: true, deleted: n }); }
       if (p === '/api/admin/list') { const all = await store.list(); return send(res, 200, { items: all.slice(0, 1500).map(norm), total: all.length }); }
       let m;
       if ((m = p.match(/^\/api\/admin\/(img|d)\/([a-z0-9]+)$/)) && idOk(m[2])) { const pk = await pack(m[2]); const k = Math.max(0, Math.min(9, +u.searchParams.get('k') || 0)), bl = pk && (m[1] === 'img' ? pk.jpegs[k] : pk.ds[k]); return bl ? send(res, 200, bl, m[1] === 'img' ? 'image/jpeg' : 'application/octet-stream') : send(res, 404, { error: 'missing' }); }
       if (p === '/api/admin/label' && req.method === 'POST') { const b = JSON.parse((await readBody(req, 8e3)).toString()); const it = norm(idOk(b.id) && await store.get(b.id)); if (!it) return send(res, 404, { error: 'missing' });
-        const L = it.lab || {}, S = b.set || {}; if (Array.isArray(b.unset)) for (const k of b.unset) if (['cam', 'face', 'char', 'ovr', 'end'].includes(k)) delete L[k];
+        const L = it.lab || {}, S = b.set || {}; if (Array.isArray(b.unset)) for (const k of b.unset) if (['cam', 'camf', 'face', 'char', 'ovr', 'end'].includes(k)) delete L[k];
+        if (b.delf && typeof b.delf === 'object') for (const FKEY of ['face', 'char', 'camf']) if (Array.isArray(b.delf[FKEY]) && L[FKEY]) for (const k of b.delf[FKEY]) delete L[FKEY][String(k)];
         
         if ('cam' in S) { if (S.cam === null) L.cam = null; else { const q = rectOk(S.cam); if (!q) return send(res, 400, { error: 'bad box' }); L.cam = q; } }
-        for (const FKEY of ['face', 'char']) if (S[FKEY] && typeof S[FKEY] === 'object') { L[FKEY] = L[FKEY] || {}; for (const k of Object.keys(S[FKEY])) { if (!/^[0-9]$/.test(k)) continue; if (S[FKEY][k] === null) L[FKEY][k] = null; else { const q = rectOk(S[FKEY][k]); if (!q) return send(res, 400, { error: 'bad box' }); L[FKEY][k] = q; } } }
+        for (const FKEY of ['face', 'char', 'camf']) if (S[FKEY] && typeof S[FKEY] === 'object') { L[FKEY] = L[FKEY] || {}; for (const k of Object.keys(S[FKEY])) { if (!/^[0-9]$/.test(k)) continue; if (S[FKEY][k] === null) L[FKEY][k] = null; else { const q = rectOk(S[FKEY][k]); if (!q) return send(res, 400, { error: 'bad box' }); L[FKEY][k] = q; } } }
         for (const k of ['ovr', 'end']) if (k in S) { const v = Math.round(+S[k]); if (!(v >= 1 && v <= 10)) return send(res, 400, { error: 'bad rating' }); L[k] = v; }
         L.ts = Date.now(); it.lab = L; await store.setMeta(it); return send(res, 200, { ok: true }); }
       if ((m = p.match(/^\/api\/admin\/item\/([a-z0-9]+)$/)) && req.method === 'DELETE' && idOk(m[1])) { await store.del(m[1]); return send(res, 200, { ok: true }); }
